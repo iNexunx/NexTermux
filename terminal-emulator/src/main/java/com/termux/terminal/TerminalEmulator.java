@@ -1594,11 +1594,14 @@ public final class TerminalEmulator {
                         blockClear(0, mCursorRow, mCursorCol + 1);
                         break;
                     case 2: // Erase all of the display - all lines are erased, changed to single-width, and the cursor does not
-                        // move..
+                        // move. Also clear scrollback so Ctrl+L (\e[H\e[2J) behaves like `clear` (\e[H\e[2J\e[3J]).
                         blockClear(0, 0, mColumns, mRows);
+                        mMainBuffer.clearTranscript();
+                        mScrollCounter = 0;
                         break;
                     case 3: // Delete all lines saved in the scrollback buffer (xterm etc)
                         mMainBuffer.clearTranscript();
+                        mScrollCounter = 0;
                         break;
                     default:
                         unknownSequence(b);
