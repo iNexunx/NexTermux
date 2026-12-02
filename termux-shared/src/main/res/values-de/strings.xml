@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE resources [
+    <!ENTITY TERMUX_PACKAGE_NAME "com.termux">
+    <!ENTITY TERMUX_APP_NAME "Termux">
+    <!ENTITY TERMUX_API_APP_NAME "Termux:API">
+    <!ENTITY TERMUX_BOOT_APP_NAME "Termux:Boot">
+    <!ENTITY TERMUX_FLOAT_APP_NAME "Termux:Float">
+    <!ENTITY TERMUX_STYLING_APP_NAME "Termux:Styling">
+    <!ENTITY TERMUX_TASKER_APP_NAME "Termux:Tasker">
+    <!ENTITY TERMUX_WIDGET_APP_NAME "Termux:Widget">
+    <!ENTITY TERMUX_PREFIX_DIR_PATH "/data/data/com.termux/files/usr">
+    ]>
+
+<resources>
+
+    <string name="msg_directory_absolute_path">Absoluter Pfad des Verzeichnisses %1$s: \"%2$s\"</string>
+
+
+
+    <!-- PackageUtils -->
+    <string name="error_app_not_installed_or_disabled_warning">Die App %1$s (%2$s) ist nicht installiert oder deaktiviert.</string>
+    <string name="error_get_package_context_failed_title">Paketkontext konnte nicht abgerufen werden</string>
+    <string name="error_get_package_context_failed_message">Der Paketkontext von \"%1$s\" konnte nicht abgerufen werden.
+        Dies kann daran liegen, dass das App-Paket nicht installiert ist oder eine andere APK-Signatur als die aktuelle App hat.</string>
+    <string name="error_get_package_context_failed_help_url_message">Weitere Details findest du unter %1$s.</string>
+    <string name="error_get_component_state_failed">Status der Komponente %1$s/%2$s konnte nicht abgerufen werden</string>
+    <string name="error_enable_component_failed">Komponente %1$s/%2$s konnte nicht aktiviert werden</string>
+    <string name="error_disable_component_failed">Komponente %1$s/%2$s konnte nicht deaktiviert werden</string>
+
+
+
+    <!-- PermissionUtils -->
+    <string name="message_sudo_please_grant_permissions">Die angeforderten Berechtigungen erteilen</string>
+    <string name="error_failed_to_request_permissions">Berechtigungen konnten nicht mit dem Anfragecode %1$d angefordert werden: %2$s</string>
+    <string name="error_attempted_to_check_for_permissions_not_requested">Es wurde versucht, Berechtigungen zu prüfen, die nicht im App-Manifest angefordert wurden: %1$s</string>
+    <string name="error_attempted_to_ask_for_permissions_not_requested">Es wurde versucht, Berechtigungen anzufordern, die nicht im App-Manifest angefordert wurden: %1$s</string>
+    <string name="error_has_not_requested_legacy_external_storage">Das Paket \"%1$s\" hat targetSdkVersion %2$d als Ziel und läuft unter Android-SDK %3$d, hat aber requestLegacyExternalStorage nicht auf true im App-Manifest gesetzt</string>
+    <string name="msg_requires_dump_and_package_usage_stats_permissions">Erfordert die Berechtigungen `DUMP` und `PACKAGE_USAGE_STATS`</string>
+    <string name="error_display_over_other_apps_permission_not_granted">%1$s benötigt
+        die Berechtigung \"Über anderen Apps anzeigen\", um Aktivitäten und Dienste im Hintergrund unter Android >= 10 zu starten.
+        Erteile sie unter Android-Einstellungen -> Apps -> %1$s -> Erweitert -> Über anderen Apps zeichnen.
+        Der Name der Berechtigung kann je nach Gerät variieren; bei Xiaomi heißt sie beispielsweise
+        \"Popup-Fenster im Hintergrund anzeigen\". Siehe https://dontkillmyapp.com
+        für gerätespezifische Probleme.</string>
+
+
+
+    <!-- TermuxPluginUtils -->
+    <string name="error_allow_external_apps_ungranted">%1$s erfordert, dass die Eigenschaft `allow-external-apps`
+        in der Datei `%2$s` auf `true` gesetzt ist.</string>
+
+
+
+    <!-- ReportActivity -->
+    <string name="title_report_text">Berichtstext</string>
+    <string name="msg_report_truncated">**Bericht gekürzt**\n\nDer Bericht ist zu groß, um ihn hier anzuzeigen.
+        Verwende die Option `In Datei speichern` im Optionsmenü (die drei Punkte oben rechts) und öffne ihn in einer externen Texteditor-App.\n\n##\n\n</string>
+
+
+
+    <!-- ShareUtils -->
+    <string name="title_share_with">Teilen mit</string>
+    <string name="title_open_url_with">URL öffnen mit</string>
+    <string name="msg_storage_permission_not_granted">Die Speicherberechtigung wurde nicht erteilt.</string>
+    <string name="msg_file_saved_successfully">Die Datei %1$s wurde erfolgreich unter \"%2$s\" gespeichert</string>
+
+
+
+    <!-- Shell -->
+    <string name="error_sending_sigkill_to_process">SIGKILL an den Prozess gesendet, weil der Benutzer es angefordert hat oder weil Android den Ausführungsdienst beendet</string>
+    <string name="error_executable_unset">Die ausführbare Datei \"%1$s\" wurde für den Shell-Befehl nicht festgelegt</string>
+    <string name="error_execution_cancelled">Die Ausführung wurde abgebrochen, da der Ausführungsdienst gerade beendet wird</string>
+    <string name="error_failed_to_execute_termux_session_command">Der Termux-Sitzungsbefehl \"%1$s\" konnte nicht ausgeführt werden</string>
+    <string name="error_failed_to_execute_app_shell_command">Der Shell-Befehl der App \"%1$s\" konnte nicht ausgeführt werden</string>
+    <string name="error_exception_received_while_executing_termux_session_command">Bei der Ausführung des Termux-Sitzungsbefehls \"%1$s\" trat eine Ausnahme auf.\nAusnahme: %2$s</string>
+    <string name="error_exception_received_while_executing_app_shell_command">Bei der Ausführung des Shell-Befehls der App \"%1$s\" trat eine Ausnahme auf.\nAusnahme: %2$s</string>
+
+
+
+    <!-- TermuxUtils -->
+    <string name="msg_report_issue">
+        Wenn du dieses Problem melden möchtest, kopiere seinen Text über das Optionsmenü (die drei Punkte oben rechts) und veröffentliche
+        einen Bericht auf einem der folgenden Links.
+        \n\nWenn du einen Absturzbericht der Termux-App veröffentlichst, gib Details dazu an, was du zum Zeitpunkt des Absturzes getan hast
+        und wie er sich gegebenenfalls reproduzieren lässt.
+        \n\nWenn du einen Bericht auf GitHub veröffentlichst, tue dies im passenden Repository.
+        Offene Berichte oder E-Mails mit **Teil-Screenshots** statt des kopierten Textes oder einer Datei dieses Berichts
+        **werden wahrscheinlich automatisch geschlossen oder gelöscht**. Du kannst optional alle gerätespezifischen Informationen entfernen,
+        die du als privat ansiehst, nicht teilen möchtest oder die für das Problem nicht relevant sind.
+        \n\nWir bieten keinen Support für Hacking-bezogene Tools oder Skripte. Diesbezügliche Fragen per E-Mail,
+        auf GitHub oder in anderen offiziellen Community-Foren von termux **werden wahrscheinlich automatisch geschlossen oder gelöscht** und können
+        sogar zu einer **vorübergehenden oder dauerhaften** Sperrung führen. Weitere Details findest du unter %1$s/wiki/Hacking.</string>
+
+    <string name="msg_termux_app_required_by_app">&TERMUX_APP_NAME; wird von der App %1$s benötigt, um Termux-Befehle auszuführen.</string>
+    <string name="error_termux_app_package_context_not_accessible">Die App &TERMUX_APP_NAME; (Paketkontext) ist nicht zugänglich.</string>
+    <string name="error_termux_prefix_dir_path_not_accessible">Die App %1$s kann nicht auf das $PREFIX-Verzeichnis der App &TERMUX_APP_NAME; zugreifen.
+        Dies kann daran liegen, dass du die App &TERMUX_APP_NAME; nicht installiert oder eingerichtet hast oder dass die App &TERMUX_APP_NAME; und die App %1$s
+        unterschiedliche APK-Signaturen haben, weil du beide Apps aus verschiedenen Quellen installiert hast.
+        Es kann auch daran liegen, dass das $PREFIX-Verzeichnis von &TERMUX_APP_NAME; \"&TERMUX_PREFIX_DIR_PATH;\" nicht existiert oder keine Lese-,
+        Schreib- und Ausführungsberechtigungen hat.</string>
+
+
+
+    <!-- Miscellaneous -->
+    <string name="action_yes">Ja</string>
+    <string name="action_no">Nein</string>
+    <string name="action_copy">Kopieren</string>
+    <string name="action_share">Teilen</string>
+    <string name="action_cancel">Abbrechen</string>
+    <string name="action_save_to_file">In Datei speichern</string>
+
+    <string name="msg_storage_permission_granted_on_request">Der Benutzer hat die Speicherberechtigung erteilt, als er dazu aufgefordert wurde</string>
+    <string name="msg_storage_permission_not_granted_on_request">Der Benutzer hat die Speicherberechtigung nicht erteilt, als er dazu aufgefordert wurde</string>
+
+
+
+    <!-- Launcher Icons -->
+    <string name="action_enable_launcher_icon">Launcher-Symbol aktivieren</string>
+    <string name="action_disable_launcher_icon">Launcher-Symbol deaktivieren</string>
+    <string name="msg_enabling_launcher_icon">Launcher-Symbol der App %1$s wird aktiviert</string>
+    <string name="msg_disabling_launcher_icon">Launcher-Symbol der App %1$s wird deaktiviert</string>
+    <string name="setting_launcher_icon_title">Launcher-Symbol aktiviert</string>
+    <string name="setting_launcher_icon_enabled_off">Das Launcher-Symbol wird deaktiviert.</string>
+    <string name="setting_launcher_icon_enabled_on">Das Launcher-Symbol wird aktiviert. (Standard)</string>
+
+
+
+    <!-- Log Level -->
+    <string name="log_level_title">Protokollstufe</string>
+    <string name="log_level_off">Aus</string>
+    <string name="log_level_normal">Normal</string>
+    <string name="log_level_debug">Debug</string>
+    <string name="log_level_verbose">Ausführlich</string>
+    <string name="log_level_unknown">*Unbekannt*</string>
+    <string name="log_level_value">Logcat-Protokollstufe auf \"%1$s\" gesetzt</string>
+
+    <string name="title_text_io_activity">Texteingabe</string>
+</resources>

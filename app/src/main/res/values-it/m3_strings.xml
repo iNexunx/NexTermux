@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="m3_appearance_title">Aspetto (Material You)</string>
+    <string name="m3_appearance_summary">Aspetto, lingua e opzioni terminale Material You</string>
+    <string name="m3_accent_title">Colore accento</string>
+    <string name="m3_accent_summary">Scegli un colore di accento o usa il colore di sistema</string>
+    <string name="m3_mode_title">Modalità tema</string>
+    <string name="m3_mode_summary">Segui sistema, chiaro, scuro o AMOLED</string>
+    <string name="m3_sessions_title">Sessioni</string>
+    <string name="m3_theme_toggle">Cambia tema</string>
+    <string-array name="m3_accent_entries">
+        <item>Predefinito (sistema)</item>
+        <item>Blu</item>
+        <item>Azzurro</item>
+        <item>Ciano</item>
+        <item>Verde acqua</item>
+        <item>Verde</item>
+        <item>Giallo</item>
+        <item>Ambra</item>
+        <item>Arancione</item>
+        <item>Rosso</item>
+        <item>Rosa</item>
+        <item>Viola</item>
+        <item>Lavanda</item>
+        <item>Indaco</item>
+        <item>Marrone</item>
+        <item>Grigio</item>
+    </string-array>
+    <string-array name="m3_accent_values" translatable="false">
+        <item>default</item>
+        <item>blue</item>
+        <item>light_blue</item>
+        <item>cyan</item>
+        <item>teal</item>
+        <item>green</item>
+        <item>yellow</item>
+        <item>amber</item>
+        <item>orange</item>
+        <item>red</item>
+        <item>pink</item>
+        <item>purple</item>
+        <item>lavender</item>
+        <item>indigo</item>
+        <item>brown</item>
+        <item>gray</item>
+    </string-array>
+    <string-array name="m3_mode_entries">
+        <item>Segui sistema</item>
+        <item>Chiaro</item>
+        <item>Scuro</item>
+        <item>AMOLED</item>
+    </string-array>
+    <string-array name="m3_mode_values" translatable="false">
+        <item>system</item>
+        <item>light</item>
+        <item>dark</item>
+        <item>amoled</item>
+    </string-array>
+
+    <string name="m3_notification_subtext">Tocca per aprire il cassetto</string>
+    <string name="m3_notification_wakelock_on">· Wakelock attivo</string>
+    <string name="m3_notification_wakelock_off">· Wakelock disattivo</string>
+    <plurals name="m3_notification_sessions">
+        <item quantity="one">%d sessione</item>
+        <item quantity="other">%d sessioni</item>
+    </plurals>
+    <plurals name="m3_notification_tasks">
+        <item quantity="one">%d attività</item>
+        <item quantity="other">%d attività</item>
+    </plurals>
+
+    <string name="m3_language_title">Lingua</string>
+    <string name="m3_language_summary">Scegli la lingua dell’app</string>
+    <string-array name="m3_language_entries">
+        <item>Segui sistema</item>
+        <item>Español</item>
+        <item>English</item>
+        <item>Português</item>
+        <item>Français</item>
+        <item>Deutsch</item>
+        <item>Italiano</item>
+        <item>Русский</item>
+        <item>Türkçe</item>
+        <item>Indonesia</item>
+        <item>العربية</item>
+    </string-array>
+    <string-array name="m3_language_values" translatable="false">
+        <item>system</item>
+        <item>es</item>
+        <item>en</item>
+        <item>pt</item>
+        <item>fr</item>
+        <item>de</item>
+        <item>it</item>
+        <item>ru</item>
+        <item>tr</item>
+        <item>id</item>
+        <item>ar</item>
+    </string-array>
+    <string name="m3_terminal_font_title">Carattere terminale</string>
+    <string name="m3_terminal_font_summary">Scegli il carattere usato nel testo del terminale</string>
+    <string name="m3_terminal_color_scheme_title">Schema colori terminale</string>
+    <string name="m3_terminal_color_scheme_summary">Scegli la palette per testo e sfondo del terminale</string>
+    <string-array name="m3_terminal_font_entries"><item>Monospaziato</item><item>Sans Serif</item><item>Serif</item><item>Fira Code (app)</item><item>JetBrains Mono (app)</item><item>Casuale</item><item>Corsivo</item><item>Monospaziato grassetto</item><item>Maiuscoletti</item></string-array>
+    <string-array name="m3_terminal_font_values" translatable="false"><item>monospace</item><item>sans-serif</item><item>serif</item><item>firacode</item><item>jetbrains</item><item>casual</item><item>cursive</item><item>monospace-bold</item><item>small-caps</item></string-array>
+    <string-array name="m3_terminal_color_scheme_entries"><item>Termux (predefinito)</item><item>Nero</item><item>Solarized scuro</item><item>Solarized chiaro</item><item>Dracula</item><item>Nord</item><item>Gruvbox scuro</item><item>Gruvbox chiaro</item><item>Monokai</item><item>One Dark</item><item>Tokyo Night</item><item>Catppuccin</item></string-array>
+    <string-array name="m3_terminal_color_scheme_values" translatable="false"><item>termux</item><item>black</item><item>solarized_dark</item><item>solarized_light</item><item>dracula</item><item>nord</item><item>gruvbox_dark</item><item>gruvbox_light</item><item>monokai</item><item>one_dark</item><item>tokyo_night</item><item>catppuccin</item></string-array>
+
+    <string name="m3_packages_title">Gestore pacchetti NexTermux</string>
+    <string name="m3_packages_search_hint">Cerca pacchetti</string>
+    <string name="m3_packages_refresh">Aggiorna</string>
+    <string name="m3_packages_open_repo">Apri repository</string>
+    <string name="m3_packages_loading">Caricamento pacchetti…</string>
+    <string name="m3_packages_installed_count">%1$d pacchetti installati</string>
+    <string name="m3_packages_none">Nessun pacchetto trovato.</string>
+    <string name="m3_packages_no_match">Nessuna corrispondenza.</string>
+    <string name="m3_session_running">In esecuzione</string>
+    <string name="m3_session_switch">Passa alla sessione</string>
+<string name="m3_packages_tab_installed">Installati</string><string name="m3_packages_tab_available">Disponibili</string><string name="m3_packages_count">%1$d di %2$d pacchetti</string><string name="m3_packages_installed">Installato</string><string name="m3_packages_installed_repo">Installato · Repo Termux</string><string name="m3_packages_repo">Repo Termux</string><string name="m3_packages_version">Versione: %1$s</string><string name="m3_packages_repo_info">Repository: Repository pacchetti Termux
+pkg.termux.dev</string><string name="m3_packages_cmd_install">Comando: pkg install -y %1$s</string><string name="m3_packages_cmd_uninstall">Comando: pkg uninstall -y %1$s</string><string name="m3_packages_install">Installa</string><string name="m3_packages_reinstall">Reinstalla</string><string name="m3_packages_uninstall">Disinstalla</string><string name="m3_packages_tab_projects">Progetti</string><string name="m3_packages_project_install">Installa progetto</string><string name="m3_packages_project_warning">Progetto di terze parti: installa codice da GitHub. Controlla il repository prima di continuare.</string><string name="m3_packages_project_repo">Repository: %1$s</string><string name="m3_packages_project_cmd">Comando: %1$s</string><string name="m3_packages_project_count">%1$d di %2$d progetti</string><string name="m3_packages_install_failed">Installazione non riuscita: %1$s. La sessione è stata mantenuta.</string></resources>

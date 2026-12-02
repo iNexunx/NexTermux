@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="m3_appearance_title">المظهر (Material You)</string>
+    <string name="m3_appearance_summary">المظهر واللغة وخيارات طرفية Material You</string>
+    <string name="m3_accent_title">لون التمييز</string>
+    <string name="m3_accent_summary">اختر لون تمييز يدويًا أو استخدم لون نظامك</string>
+    <string name="m3_mode_title">وضع السمة</string>
+    <string name="m3_mode_summary">اتباع النظام أو فاتح أو داكن أو AMOLED</string>
+    <string name="m3_sessions_title">الجلسات</string>
+    <string name="m3_theme_toggle">تبديل السمة</string>
+    <string-array name="m3_accent_entries">
+        <item>افتراضي (النظام)</item>
+        <item>أزرق</item>
+        <item>أزرق فاتح</item>
+        <item>سماوي</item>
+        <item>أخضر مزرق</item>
+        <item>أخضر</item>
+        <item>أصفر</item>
+        <item>كهرماني</item>
+        <item>برتقالي</item>
+        <item>أحمر</item>
+        <item>وردي</item>
+        <item>أرجواني</item>
+        <item>خزامى</item>
+        <item>نيلي</item>
+        <item>بني</item>
+        <item>رمادي</item>
+    </string-array>
+    <string-array name="m3_accent_values" translatable="false">
+        <item>default</item>
+        <item>blue</item>
+        <item>light_blue</item>
+        <item>cyan</item>
+        <item>teal</item>
+        <item>green</item>
+        <item>yellow</item>
+        <item>amber</item>
+        <item>orange</item>
+        <item>red</item>
+        <item>pink</item>
+        <item>purple</item>
+        <item>lavender</item>
+        <item>indigo</item>
+        <item>brown</item>
+        <item>gray</item>
+    </string-array>
+    <string-array name="m3_mode_entries">
+        <item>اتباع النظام</item>
+        <item>فاتح</item>
+        <item>داكن</item>
+        <item>AMOLED</item>
+    </string-array>
+    <string-array name="m3_mode_values" translatable="false">
+        <item>system</item>
+        <item>light</item>
+        <item>dark</item>
+        <item>amoled</item>
+    </string-array>
+
+    <string name="m3_notification_subtext">انقر لفتح الدرج</string>
+    <string name="m3_notification_wakelock_on">· منع السكون مفعّل</string>
+    <string name="m3_notification_wakelock_off">· منع السكون متوقف</string>
+    <plurals name="m3_notification_sessions">
+        <item quantity="one">%d جلسة</item>
+        <item quantity="other">%d جلسات</item>
+    </plurals>
+    <plurals name="m3_notification_tasks">
+        <item quantity="one">%d مهمة</item>
+        <item quantity="other">%d مهام</item>
+    </plurals>
+
+    <string name="m3_language_title">اللغة</string>
+    <string name="m3_language_summary">اختر لغة التطبيق</string>
+    <string-array name="m3_language_entries">
+        <item>اتباع النظام</item>
+        <item>Español</item>
+        <item>English</item>
+        <item>Português</item>
+        <item>Français</item>
+        <item>Deutsch</item>
+        <item>Italiano</item>
+        <item>Русский</item>
+        <item>Türkçe</item>
+        <item>Indonesia</item>
+        <item>العربية</item>
+    </string-array>
+    <string-array name="m3_language_values" translatable="false">
+        <item>system</item>
+        <item>es</item>
+        <item>en</item>
+        <item>pt</item>
+        <item>fr</item>
+        <item>de</item>
+        <item>it</item>
+        <item>ru</item>
+        <item>tr</item>
+        <item>id</item>
+        <item>ar</item>
+    </string-array>
+    <string name="m3_terminal_font_title">خط الطرفية</string>
+    <string name="m3_terminal_font_summary">اختر الخط المستخدم في نص الطرفية</string>
+    <string name="m3_terminal_color_scheme_title">نظام ألوان الطرفية</string>
+    <string name="m3_terminal_color_scheme_summary">اختر لوحة الألوان لنص وخلفية الطرفية</string>
+    <string-array name="m3_terminal_font_entries"><item>أحادي المسافة</item><item>سنس سيريف</item><item>سيريف</item><item>Fira Code (التطبيق)</item><item>JetBrains Mono (التطبيق)</item><item>غير رسمي</item><item>خط اليد</item><item>أحادي المسافة عريض</item><item>أحرف صغيرة</item></string-array>
+    <string-array name="m3_terminal_font_values" translatable="false"><item>monospace</item><item>sans-serif</item><item>serif</item><item>firacode</item><item>jetbrains</item><item>casual</item><item>cursive</item><item>monospace-bold</item><item>small-caps</item></string-array>
+    <string-array name="m3_terminal_color_scheme_entries"><item>Termux (افتراضي)</item><item>أسود</item><item>Solarized داكن</item><item>Solarized فاتح</item><item>Dracula</item><item>Nord</item><item>Gruvbox داكن</item><item>Gruvbox فاتح</item><item>Monokai</item><item>One Dark</item><item>Tokyo Night</item><item>Catppuccin</item></string-array>
+    <string-array name="m3_terminal_color_scheme_values" translatable="false"><item>termux</item><item>black</item><item>solarized_dark</item><item>solarized_light</item><item>dracula</item><item>nord</item><item>gruvbox_dark</item><item>gruvbox_light</item><item>monokai</item><item>one_dark</item><item>tokyo_night</item><item>catppuccin</item></string-array>
+
+    <string name="m3_packages_title">مدير حزم NexTermux</string>
+    <string name="m3_packages_search_hint">البحث عن الحزم</string>
+    <string name="m3_packages_refresh">تحديث</string>
+    <string name="m3_packages_open_repo">فتح المستودع</string>
+    <string name="m3_packages_loading">جارٍ تحميل الحزم…</string>
+    <string name="m3_packages_installed_count">%1$d حزمة مثبتة</string>
+    <string name="m3_packages_none">لم يتم العثور على حزم.</string>
+    <string name="m3_packages_no_match">لا توجد نتائج مطابقة.</string>
+    <string name="m3_session_running">قيد التشغيل</string>
+    <string name="m3_session_switch">التبديل إلى الجلسة</string>
+<string name="m3_packages_tab_installed">المثبتة</string><string name="m3_packages_tab_available">المتاحة</string><string name="m3_packages_count">%1$d من %2$d حزمة</string><string name="m3_packages_installed">مثبت</string><string name="m3_packages_installed_repo">مثبت · مستودع Termux</string><string name="m3_packages_repo">مستودع Termux</string><string name="m3_packages_version">الإصدار: %1$s</string><string name="m3_packages_repo_info">المستودع: مستودع حزم Termux
+pkg.termux.dev</string><string name="m3_packages_cmd_install">الأمر: pkg install -y %1$s</string><string name="m3_packages_cmd_uninstall">الأمر: pkg uninstall -y %1$s</string><string name="m3_packages_install">تثبيت</string><string name="m3_packages_reinstall">إعادة التثبيت</string><string name="m3_packages_uninstall">إلغاء التثبيت</string><string name="m3_packages_tab_projects">المشاريع</string><string name="m3_packages_project_install">تثبيت المشروع</string><string name="m3_packages_project_warning">مشروع من طرف ثالث: يثبت شيفرة من GitHub. راجع المستودع قبل المتابعة.</string><string name="m3_packages_project_repo">المستودع: %1$s</string><string name="m3_packages_project_cmd">الأمر: %1$s</string><string name="m3_packages_project_count">%1$d من %2$d مشروعًا</string><string name="m3_packages_install_failed">فشل التثبيت: %1$s. تم الاحتفاظ بالجلسة.</string></resources>

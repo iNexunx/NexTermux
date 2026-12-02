@@ -1,0 +1,133 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="application_name">NexTermux</string>
+    <string name="shared_user_label">Pengguna Termux</string>
+    <string name="permission_run_command_label">Jalankan perintah di lingkungan Termux</string>
+    <string name="permission_run_command_description">menjalankan perintah apa pun di dalam lingkungan Termux
+        dan mengakses file</string>
+    <string name="bootstrap_installer_body">Memasang paket bootstrap…</string>
+    <string name="bootstrap_error_title">Kesalahan Bootstrap Termux</string>
+    <string name="bootstrap_error_body">Termux tidak dapat memasang paket bootstrap.</string>
+    <string name="bootstrap_error_abort">Batalkan</string>
+    <string name="bootstrap_error_try_again">Coba lagi</string>
+    <string name="bootstrap_error_apk_bootstrap_variant_min_sdk_incompatible">Varian bootstrap APK %1$s
+        dari aplikasi Termux yang saat ini terpasang tidak kompatibel dengan versi Android %2$s
+        (sdk `%3$d`) pada perangkat dan memerlukan versi Android minimal %4$s (sdk `%5$d`).
+        \n\nCopot aplikasi Termux lalu pasang ulang varian build APK yang tepat.</string>
+    <string name="bootstrap_error_apk_bootstrap_variant_max_sdk_incompatible">Varian bootstrap APK %1$s
+        dari aplikasi Termux yang saat ini terpasang tidak kompatibel dengan versi Android %2$s
+        (sdk `%3$d`) pada perangkat dan memerlukan versi Android maksimal %4$s (sdk `%5$d`).
+        \n\nCopot aplikasi Termux lalu pasang ulang varian build APK yang tepat.</string>
+    <string name="bootstrap_error_not_primary_user_message">Termux hanya dapat dijalankan sebagai pengguna utama.
+        \nBiner bootstrap yang dikompilasi untuk Termux memiliki jalur $PREFIX yang ditanam langsung dan tidak dapat dipasang
+        di jalur lain selain:\n%1$s.</string>
+    <string name="bootstrap_error_installed_on_portable_sd">Termux tidak dapat dipasang di kartu SD
+        portabel/eksternal/lepas-pasang pada perangkatmu.
+        \nBiner bootstrap yang dikompilasi untuk Termux memiliki jalur $PREFIX yang ditanam langsung dan tidak dapat dipasang
+        di jalur lain selain:\n%1$s.</string>
+    <string name="action_new_session_multiline">Sesi
+Baru</string>
+    <string name="action_new_session">Sesi baru</string>
+    <string name="action_new_session_failsafe">Mode aman</string>
+    <string name="title_max_terminals_reached">Jumlah terminal maksimum telah tercapai</string>
+    <string name="msg_max_terminals_reached">Tutup yang sudah ada sebelum membuat yang baru.</string>
+    <string name="title_rename_session">Atur nama sesi</string>
+    <string name="action_rename_session_confirm">Set</string>
+    <string name="title_create_named_session">Sesi baru bernama</string>
+    <string name="action_create_named_session_confirm">Buat</string>
+    <string name="action_toggle_soft_keyboard">Keyboard</string>
+    <string name="msg_enabling_terminal_toolbar">Mengaktifkan Bilah Alat Terminal</string>
+    <string name="msg_disabling_terminal_toolbar">Menonaktifkan Bilah Alat Terminal</string>
+    <string name="action_select_url">Pilih URL</string>
+    <string name="title_select_url_dialog">Ketuk URL untuk menyalin atau tekan lama untuk membukanya</string>
+    <string name="title_select_url_none_found">Tidak ada URL yang ditemukan di terminal.</string>
+    <string name="msg_select_url_copied_to_clipboard">URL disalin ke papan klip</string>
+    <string name="action_share_transcript">Bagikan transkrip</string>
+    <string name="title_share_transcript">Transkrip terminal</string>
+    <string name="title_share_transcript_with">Kirim transkrip ke:</string>
+    <string name="action_share_selected_text">Bagikan teks yang dipilih</string>
+    <string name="title_share_selected_text">Teks terminal</string>
+    <string name="title_share_selected_text_with">Kirim teks yang dipilih ke:</string>
+    <string name="action_autofill_username">Isi otomatis nama pengguna</string>
+    <string name="action_autofill_password">Isi otomatis kata sandi</string>
+    <string name="action_reset_terminal">Atur ulang</string>
+    <string name="msg_terminal_reset">Terminal diatur ulang</string>
+    <string name="action_kill_process">Hentikan proses (%d)</string>
+    <string name="action_kill_process_confirm">Tutup sesi</string>
+    <string name="title_confirm_kill_process">Yakin ingin menghentikan sesi ini?</string>
+    <string name="action_style_terminal">Gaya</string>
+    <string name="action_toggle_keep_screen_on">Biarkan layar tetap menyala</string>
+    <string name="action_open_help">Bantuan</string>
+    <string name="action_open_settings">Pengaturan</string>
+    <string name="action_report_issue">Laporkan masalah</string>
+    <string name="msg_generating_report">Membuat laporan</string>
+    <string name="msg_add_termux_debug_info">Tambahkan info debug termux ke laporan?</string>
+    <string name="error_styling_not_installed">Aplikasi plugin Termux:Styling tidak terpasang.</string>
+    <string name="action_styling_install">Pasang</string>
+    <string name="notification_action_exit">Keluar</string>
+    <string name="notification_action_wake_lock">Ambil wakelock</string>
+    <string name="notification_action_wake_unlock">Lepas wakelock</string>
+    <string name="error_display_over_other_apps_permission_not_granted_to_start_terminal">Termux memerlukan
+        izin \"Tampilkan di atas aplikasi lain\" untuk memulai sesi terminal dari latar belakang di Android >= 10.
+        Berikan izin tersebut dari Pengaturan -> Aplikasi -> Termux -> Lanjutan</string>
+    <string name="error_termux_service_invalid_execution_command_runner">Penjalankan perintah eksekusi tidak valid untuk TermuxService: `%1$s`</string>
+    <string name="error_termux_service_unsupported_execution_command_runner">Penjalankan perintah eksekusi tidak didukung untuk TermuxService: `%1$s`</string>
+    <string name="error_termux_service_unsupported_execution_command_shell_create_mode">Mode pembuatan shell perintah eksekusi tidak didukung untuk TermuxService: `%1$s`</string>
+    <string name="error_termux_service_execution_command_shell_name_unset">Nama shell tidak diatur tetapi mode pembuatan shell `%1$s` diteruskan</string>
+    <string name="error_run_command_service_invalid_intent_action">Aksi intent tidak valid untuk RunCommandService: `%1$s`</string>
+    <string name="error_run_command_service_invalid_execution_command_runner">Penjalankan perintah eksekusi tidak valid untuk RunCommandService: `%1$s`</string>
+    <string name="error_run_command_service_mandatory_extra_missing">Ekstra wajib tidak ada untuk RunCommandService: \"%1$s\"</string>
+    <string name="error_run_command_service_api_help">Kunjungi %1$s untuk informasi lebih lanjut tentang penggunaan Intent RUN_COMMAND.</string>
+    <string name="title_file_received">Simpan file di ~/downloads/</string>
+    <string name="action_file_received_edit">Edit</string>
+    <string name="action_file_received_open_directory">Buka direktori</string>
+    <string name="error_termux_service_start_failed_general">Gagal memulai TermuxService. Periksa logcat untuk pesan pengecualian.</string>
+    <string name="error_termux_service_start_failed_bg">Gagal memulai TermuxService saat aplikasi berada di latar belakang karena pembatasan latar belakang Android.</string>
+    <string name="title_activity_termux_settings">Pengaturan Termux</string>
+    <string name="termux_preferences_title">Termux</string>
+    <string name="termux_preferences_summary">Preferensi aplikasi Termux</string>
+    <string name="termux_debugging_preferences_title">Debugging</string>
+    <string name="termux_debugging_preferences_summary">Preferensi untuk debugging</string>
+    <string name="termux_logging_header">Pencatatan log</string>
+    <string name="termux_log_level_title">Tingkat log</string>
+    <string name="termux_terminal_view_key_logging_enabled_title">Pencatatan Log Tombol Tampilan Terminal</string>
+    <string name="termux_terminal_view_key_logging_enabled_off">Log tidak akan memiliki entri untuk tombol tampilan terminal. (Bawaan)</string>
+    <string name="termux_terminal_view_key_logging_enabled_on">Log logcat akan memiliki entri untuk tombol tampilan terminal.
+                    Entri ini sangat banyak dan harus dinonaktifkan dalam keadaan normal, karena dapat menyebabkan masalah kinerja.</string>
+    <string name="termux_plugin_error_notifications_enabled_title">Notifikasi Kesalahan Plugin</string>
+    <string name="termux_plugin_error_notifications_enabled_off">Nonaktifkan kilatan dan notifikasi untuk kesalahan plugin.</string>
+    <string name="termux_plugin_error_notifications_enabled_on">Tampilkan kilatan dan notifikasi untuk kesalahan plugin. (Bawaan)</string>
+    <string name="termux_crash_report_notifications_enabled_title">Notifikasi Laporan Kerusakan</string>
+    <string name="termux_crash_report_notifications_enabled_off">Nonaktifkan notifikasi untuk laporan kerusakan.</string>
+    <string name="termux_crash_report_notifications_enabled_on">Tampilkan notifikasi untuk laporan kerusakan. (Bawaan)</string>
+    <string name="termux_terminal_io_preferences_title">I/O Terminal</string>
+    <string name="termux_terminal_io_preferences_summary">Preferensi untuk I/O terminal</string>
+    <string name="termux_keyboard_header">Keyboard</string>
+    <string name="termux_soft_keyboard_enabled_title">Keyboard Virtual Diaktifkan</string>
+    <string name="termux_soft_keyboard_enabled_off">Keyboard virtual akan dinonaktifkan.</string>
+    <string name="termux_soft_keyboard_enabled_on">Keyboard virtual akan diaktifkan. (Bawaan)</string>
+    <string name="termux_soft_keyboard_enabled_only_if_no_hardware_title">Keyboard Virtual Hanya Jika Tidak Ada Keyboard Fisik</string>
+    <string name="termux_soft_keyboard_enabled_only_if_no_hardware_off">Keyboard virtual akan diaktifkan meskipun
+                    keyboard fisik terhubung. (Bawaan)</string>
+    <string name="termux_soft_keyboard_enabled_only_if_no_hardware_on">Keyboard virtual hanya akan diaktifkan jika
+                    tidak ada keyboard fisik yang terhubung.</string>
+    <string name="termux_terminal_view_preferences_title">Tampilan terminal</string>
+    <string name="termux_terminal_view_preferences_summary">Preferensi tampilan terminal</string>
+    <string name="termux_terminal_view_view_header">Tampilan</string>
+    <string name="termux_terminal_view_terminal_margin_adjustment_title">Penyesuaian Margin Terminal</string>
+    <string name="termux_terminal_view_terminal_margin_adjustment_off">Penyesuaian margin terminal akan dinonaktifkan.</string>
+    <string name="termux_terminal_view_terminal_margin_adjustment_on">Penyesuaian margin terminal akan diaktifkan.
+                    Aktifkan untuk mencoba mengatasi masalah saat keyboard virtual menutupi sebagian tombol tambahan atau tampilan terminal.
+                    Jika menyebabkan layar berkedip pada perangkatmu, nonaktifkan. (Bawaan)</string>
+
+    <string name="termux_api_preferences_title">Termux:API</string>
+    <string name="termux_api_preferences_summary">Preferensi untuk aplikasi Termux:API</string>
+    <string name="termux_float_preferences_title">Termux:Float</string>
+    <string name="termux_float_preferences_summary">Preferensi untuk aplikasi Termux:Float</string>
+    <string name="termux_tasker_preferences_title">Termux:Tasker</string>
+    <string name="termux_tasker_preferences_summary">Preferensi untuk aplikasi Termux:Tasker</string>
+    <string name="termux_widget_preferences_title">Termux:Widget</string>
+    <string name="termux_widget_preferences_summary">Preferensi untuk aplikasi Termux:Widget</string>
+    <string name="about_preference_title">Tentang</string>
+    <string name="donate_preference_title">Donasi</string>
+</resources>

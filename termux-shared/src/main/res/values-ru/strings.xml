@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE resources [
+    <!ENTITY TERMUX_PACKAGE_NAME "com.termux">
+    <!ENTITY TERMUX_APP_NAME "Termux">
+    <!ENTITY TERMUX_API_APP_NAME "Termux:API">
+    <!ENTITY TERMUX_BOOT_APP_NAME "Termux:Boot">
+    <!ENTITY TERMUX_FLOAT_APP_NAME "Termux:Float">
+    <!ENTITY TERMUX_STYLING_APP_NAME "Termux:Styling">
+    <!ENTITY TERMUX_TASKER_APP_NAME "Termux:Tasker">
+    <!ENTITY TERMUX_WIDGET_APP_NAME "Termux:Widget">
+    <!ENTITY TERMUX_PREFIX_DIR_PATH "/data/data/com.termux/files/usr">
+    ]>
+
+<resources>
+
+    <string name="msg_directory_absolute_path">Абсолютный путь каталога %1$s: \"%2$s\"</string>
+
+
+
+    <!-- PackageUtils -->
+    <string name="error_app_not_installed_or_disabled_warning">Приложение %1$s (%2$s) не установлено или отключено.</string>
+    <string name="error_get_package_context_failed_title">Не удалось получить контекст пакета</string>
+    <string name="error_get_package_context_failed_message">Не удалось получить контекст пакета \"%1$s\".
+        Это может быть связано с тем, что пакет приложения не установлен или у него другая подпись APK, отличная от подписи текущего приложения.</string>
+    <string name="error_get_package_context_failed_help_url_message">Дополнительные сведения см. на %1$s.</string>
+    <string name="error_get_component_state_failed">Не удалось получить состояние компонента %1$s/%2$s</string>
+    <string name="error_enable_component_failed">Не удалось включить компонент %1$s/%2$s</string>
+    <string name="error_disable_component_failed">Не удалось отключить компонент %1$s/%2$s</string>
+
+
+
+    <!-- PermissionUtils -->
+    <string name="message_sudo_please_grant_permissions">Предоставьте запрошенные разрешения</string>
+    <string name="error_failed_to_request_permissions">Не удалось запросить разрешения с кодом запроса %1$d: %2$s</string>
+    <string name="error_attempted_to_check_for_permissions_not_requested">Была попытка проверить разрешения, которые не были запрошены в манифесте приложения: %1$s</string>
+    <string name="error_attempted_to_ask_for_permissions_not_requested">Была попытка запросить разрешения, которые не были запрошены в манифесте приложения: %1$s</string>
+    <string name="error_has_not_requested_legacy_external_storage">Пакет \"%1$s\" ориентирован на targetSdkVersion %2$d и работает с android sdk %3$d, но не установил requestLegacyExternalStorage в значение true в манифесте приложения</string>
+    <string name="msg_requires_dump_and_package_usage_stats_permissions">Требуется разрешение `DUMP` и `PACKAGE_USAGE_STATS`</string>
+    <string name="error_display_over_other_apps_permission_not_granted">%1$s требует
+        разрешение \"Отображение поверх других приложений\" для запуска действий и служб из фона в Android >= 10.
+        Предоставьте его в Настройках Android -> Приложения -> %1$s -> Дополнительно -> Отображение поверх других приложений.
+        Название разрешения может отличаться в зависимости от устройства; например, на Xiaomi оно называется
+        \"Показывать всплывающие окна при работе в фоне\". Сведения о конкретных устройствах см. на https://dontkillmyapp.com
+        для решения проблем, характерных для конкретных устройств.</string>
+
+
+
+    <!-- TermuxPluginUtils -->
+    <string name="error_allow_external_apps_ungranted">%1$s требует, чтобы свойство `allow-external-apps`
+        было установлено в значение `true` в файле `%2$s`.</string>
+
+
+
+    <!-- ReportActivity -->
+    <string name="title_report_text">Текст отчёта</string>
+    <string name="msg_report_truncated">**Отчёт усечён**\n\nОтчёт слишком большой, чтобы просмотреть его здесь.
+        Воспользуйтесь пунктом `Сохранить в файл` в меню параметров (три точки в правом верхнем углу) и откройте его во внешнем приложении для работы с текстом.\n\n##\n\n</string>
+
+
+
+    <!-- ShareUtils -->
+    <string name="title_share_with">Поделиться с</string>
+    <string name="title_open_url_with">Открыть URL с</string>
+    <string name="msg_storage_permission_not_granted">Разрешение на доступ к хранилищу не предоставлено.</string>
+    <string name="msg_file_saved_successfully">Файл %1$s успешно сохранён в \"%2$s\"</string>
+
+
+
+    <!-- Shell -->
+    <string name="error_sending_sigkill_to_process">Отправка SIGKILL процессу по запросу пользователя или потому, что Android завершает работу службы выполнения</string>
+    <string name="error_executable_unset">Для команды оболочки не задан исполняемый файл \"%1$s\"</string>
+    <string name="error_execution_cancelled">Выполнение отменено, поскольку служба выполнения завершает работу</string>
+    <string name="error_failed_to_execute_termux_session_command">Не удалось выполнить команду сессии termux \"%1$s\"</string>
+    <string name="error_failed_to_execute_app_shell_command">Не удалось выполнить команду оболочки приложения \"%1$s\"</string>
+    <string name="error_exception_received_while_executing_termux_session_command">При выполнении команды сессии termux \"%1$s\" возникло исключение.\nИсключение: %2$s</string>
+    <string name="error_exception_received_while_executing_app_shell_command">При выполнении команды оболочки приложения \"%1$s\" возникло исключение.\nИсключение: %2$s</string>
+
+
+
+    <!-- TermuxUtils -->
+    <string name="msg_report_issue">
+        Если вы хотите сообщить об этой проблеме, скопируйте её текст из меню параметров (три точки в правом верхнем углу) и опубликуйте
+        отчёт по одной из следующих ссылок.
+        \n\nЕсли вы публикуете отчёт о сбое приложения Termux, укажите подробности о том, что вы делали в момент сбоя
+        и как его воспроизвести, если это возможно.
+        \n\nЕсли вы публикуете отчёт на GitHub, делайте это в репозитории, которому соответствует отчёт.
+        Открытые отчёты или письма с **неполными снимками** вместо скопированного текста или файла этого отчёта
+        **скорее всего будут автоматически закрыты или удалены**. Вы можете при необходимости удалить любые сведения, относящиеся конкретно к вашему устройству,
+        которые вы считаете конфиденциальными, не хотите раскрывать или которые не относятся к проблеме.
+        \n\nМы не предоставляем поддержку по инструментам или сценариям, связанным со взломом. Любые вопросы о них по электронной почте,
+        на GitHub или других официальных форумах сообщества termux **скорее всего будут автоматически закрыты или удалены** и могут
+        привести даже к **временной или постоянной** блокировке. Дополнительные сведения см. на %1$s/wiki/Hacking.</string>
+
+    <string name="msg_termux_app_required_by_app">&TERMUX_APP_NAME; требуется приложению %1$s для выполнения команд termux.</string>
+    <string name="error_termux_app_package_context_not_accessible">Приложение &TERMUX_APP_NAME; (контекст пакета) недоступно.</string>
+    <string name="error_termux_prefix_dir_path_not_accessible">Приложение %1$s не может получить доступ к каталогу $PREFIX приложения &TERMUX_APP_NAME;.
+        Это может быть связано с тем, что вы не установили или не настроили приложение &TERMUX_APP_NAME;, или с тем, что приложение &TERMUX_APP_NAME; и приложение %1$s
+        имеют разные подписи APK, поскольку вы установили оба приложения из разных источников.
+        Это также может быть связано с тем, что каталог $PREFIX приложения &TERMUX_APP_NAME; \"&TERMUX_PREFIX_DIR_PATH;\" не существует или не имеет прав
+        на чтение, запись и выполнение.</string>
+
+
+
+    <!-- Miscellaneous -->
+    <string name="action_yes">Да</string>
+    <string name="action_no">Нет</string>
+    <string name="action_copy">Копировать</string>
+    <string name="action_share">Поделиться</string>
+    <string name="action_cancel">Отмена</string>
+    <string name="action_save_to_file">Сохранить в файл</string>
+
+    <string name="msg_storage_permission_granted_on_request">Пользователь предоставил разрешение на доступ к хранилищу по запросу</string>
+    <string name="msg_storage_permission_not_granted_on_request">Пользователь не предоставил разрешение на доступ к хранилищу по запросу</string>
+
+
+
+    <!-- Launcher Icons -->
+    <string name="action_enable_launcher_icon">Включить значок в лаунчере</string>
+    <string name="action_disable_launcher_icon">Отключить значок в лаунчере</string>
+    <string name="msg_enabling_launcher_icon">Включение значка приложения %1$s в лаунчере</string>
+    <string name="msg_disabling_launcher_icon">Отключение значка приложения %1$s в лаунчере</string>
+    <string name="setting_launcher_icon_title">Значок в лаунчере включён</string>
+    <string name="setting_launcher_icon_enabled_off">Значок в лаунчере будет отключён.</string>
+    <string name="setting_launcher_icon_enabled_on">Значок в лаунчере будет включён. (По умолчанию)</string>
+
+
+
+    <!-- Log Level -->
+    <string name="log_level_title">Уровень журналирования</string>
+    <string name="log_level_off">Отключено</string>
+    <string name="log_level_normal">Обычный</string>
+    <string name="log_level_debug">Отладка</string>
+    <string name="log_level_verbose">Подробный</string>
+    <string name="log_level_unknown">*Неизвестный*</string>
+    <string name="log_level_value">Уровень журналирования logcat установлен на \"%1$s\"</string>
+
+    <string name="title_text_io_activity">Ввод текста</string>
+</resources>

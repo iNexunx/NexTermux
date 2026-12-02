@@ -1,0 +1,250 @@
+package com.termux.app.activities;
+
+import android.content.Context;
+import android.os.Bundle;
+import android.view.View;
+import android.os.Environment;
+
+import androidx.annotation.NonNull;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.preference.Preference;
+import com.termux.app.fragments.settings.M3PreferenceFragment;
+
+import com.termux.R;
+import com.termux.app.theme.M3ThemeHelper;
+import com.termux.shared.activities.ReportActivity;
+import com.termux.shared.file.FileUtils;
+import com.termux.shared.models.ReportInfo;
+import com.termux.app.models.UserAction;
+import com.termux.shared.interact.ShareUtils;
+import com.termux.shared.android.PackageUtils;
+import com.termux.shared.termux.settings.preferences.TermuxAPIAppSharedPreferences;
+import com.termux.shared.termux.settings.preferences.TermuxFloatAppSharedPreferences;
+import com.termux.shared.termux.settings.preferences.TermuxTaskerAppSharedPreferences;
+import com.termux.shared.termux.settings.preferences.TermuxWidgetAppSharedPreferences;
+import com.termux.shared.android.AndroidUtils;
+import com.termux.shared.termux.TermuxConstants;
+import com.termux.shared.termux.TermuxUtils;
+import com.termux.shared.activity.media.AppCompatActivityUtils;
+import com.termux.shared.theme.NightMode;
+
+public class SettingsActivity extends AppCompatActivity implements M3ThemeHelper.M3ThemeAware {
+
+    @Override
+    protected void attachBaseContext(android.content.Context newBase) {
+        super.attachBaseContext(com.termux.app.theme.M3ThemeHelper.wrapContext(newBase));
+    }
+
+    private String mAppliedM3Accent;
+    private String mAppliedM3Mode;
+    private String mAppliedM3Language;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        M3ThemeHelper.apply(this);
+        super.onCreate(savedInstanceState);
+        android.content.SharedPreferences p = androidx.preference.PreferenceManager.getDefaultSharedPreferences(this);
+        mAppliedM3Accent = p.getString(M3ThemeHelper.PREF_ACCENT, "default");
+        mAppliedM3Mode = p.getString(M3ThemeHelper.PREF_MODE, "system");
+        mAppliedM3Language = p.getString(M3ThemeHelper.PREF_LANGUAGE, "system");
+
+        setContentView(R.layout.activity_settings);
+        if (savedInstanceState == null) {
+            if (getIntent() != null && getIntent().getBooleanExtra("m3_open_appearance", false)) {
+                getSupportFragmentManager()
+                    .beginTransaction()
+                    .replace(R.id.settings, new com.termux.app.fragments.settings.M3AppearancePreferencesFragment())
+                    .commit();
+            } else {
+                getSupportFragmentManager()
+                    .beginTransaction()
+                    .replace(R.id.settings, new RootPreferencesFragment())
+                    .commit();
+            }
+        }
+
+        AppCompatActivityUtils.setToolbar(this, com.termux.shared.R.id.toolbar);
+        AppCompatActivityUtils.setShowBackButtonInActionBar(this, true);
+        getSupportFragmentManager().addOnBackStackChangedListener(this::updateSettingsTitle);
+        getSupportFragmentManager().registerFragmentLifecycleCallbacks(new androidx.fragment.app.FragmentManager.FragmentLifecycleCallbacks() {
+            @Override public void onFragmentResumed(@NonNull androidx.fragment.app.FragmentManager fm, @NonNull androidx.fragment.app.Fragment f) { updateSettingsTitle(); }
+        }, false);
+        updateSettingsTitle();
+    }
+
+    @Override
+    public void onConfigurationChanged(android.content.res.Configuration newConfig) {
+        super.onConfigurationChanged(newConfig);
+        if (M3ThemeHelper.syncSystemNightMode(this)) {
+            M3ThemeHelper.applyMode(this);
+            M3ThemeHelper.recreateInstantly(this);
+        }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        android.content.SharedPreferences p = androidx.preference.PreferenceManager.getDefaultSharedPreferences(this);
+        String accent = p.getString(M3ThemeHelper.PREF_ACCENT, "default");
+        String mode = p.getString(M3ThemeHelper.PREF_MODE, "system");
+        String lang = p.getString(M3ThemeHelper.PREF_LANGUAGE, "system");
+        boolean changed = (mAppliedM3Accent != null && !accent.equals(mAppliedM3Accent))
+            || (mAppliedM3Mode != null && !mode.equals(mAppliedM3Mode))
+            || (mAppliedM3Language != null && !lang.equals(mAppliedM3Language));
+        boolean systemMismatch = M3ThemeHelper.isSystemMode(this) && !M3ThemeHelper.isNightMatchingSystem(this);
+        mAppliedM3Accent = accent; mAppliedM3Mode = mode; mAppliedM3Language = lang;
+        if (changed || systemMismatch) {
+            M3ThemeHelper.applyMode(this);
+            M3ThemeHelper.recreateInstantly(this);
+        }
+    }
+
+    private void updateSettingsTitle() {
+        androidx.fragment.app.Fragment f = getSupportFragmentManager().findFragmentById(R.id.settings);
+        CharSequence title = getString(R.string.action_open_settings);
+        if (f instanceof com.termux.app.fragments.settings.M3AppearancePreferencesFragment) title = getString(R.string.m3_appearance_title);
+        else if (f instanceof com.termux.app.fragments.settings.TermuxPreferencesFragment) title = getString(R.string.termux_preferences_title);
+        else if (f instanceof com.termux.app.fragments.settings.termux.TerminalIOPreferencesFragment) title = getString(R.string.termux_terminal_io_preferences_title);
+        else if (f instanceof com.termux.app.fragments.settings.termux.TerminalViewPreferencesFragment) title = getString(R.string.termux_terminal_view_preferences_title);
+        else if (f instanceof com.termux.app.fragments.settings.termux.DebuggingPreferencesFragment) title = getString(R.string.termux_debugging_preferences_title);
+        else if (f instanceof com.termux.app.fragments.settings.TermuxAPIPreferencesFragment) title = getString(R.string.termux_api_preferences_title);
+        else if (f instanceof com.termux.app.fragments.settings.TermuxFloatPreferencesFragment) title = getString(R.string.termux_float_preferences_title);
+        else if (f instanceof com.termux.app.fragments.settings.TermuxTaskerPreferencesFragment) title = getString(R.string.termux_tasker_preferences_title);
+        else if (f instanceof com.termux.app.fragments.settings.TermuxWidgetPreferencesFragment) title = getString(R.string.termux_widget_preferences_title);
+        else if (f instanceof RootPreferencesFragment) title = getString(R.string.action_open_settings);
+        if (getSupportActionBar() != null) getSupportActionBar().setTitle(title);
+    }
+
+    @Override
+    public void onM3ThemeChanged() {
+        for (androidx.fragment.app.Fragment fragment : getSupportFragmentManager().getFragments()) {
+            if (fragment instanceof M3PreferenceFragment)
+                ((M3PreferenceFragment) fragment).refreshM3PreferenceList();
+        }
+    }
+
+    @Override
+    public boolean onSupportNavigateUp() {
+        onBackPressed();
+        return true;
+    }
+
+    public static class RootPreferencesFragment extends M3PreferenceFragment {
+        @Override
+        public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
+            Context context = getContext();
+            if (context == null) return;
+
+            setPreferencesFromResource(R.xml.root_preferences, rootKey);
+
+            new Thread() {
+                @Override
+                public void run() {
+                    configureTermuxAPIPreference(context);
+                    configureTermuxFloatPreference(context);
+                    configureTermuxTaskerPreference(context);
+                    configureTermuxWidgetPreference(context);
+                    configureAboutPreference(context);
+                    configureDonatePreference(context);
+                }
+            }.start();
+        }
+
+        private void configureTermuxAPIPreference(@NonNull Context context) {
+            Preference termuxAPIPreference = findPreference("termux_api");
+            if (termuxAPIPreference != null) {
+                TermuxAPIAppSharedPreferences preferences = TermuxAPIAppSharedPreferences.build(context, false);
+                // If failed to get app preferences, then likely app is not installed, so do not show its preference
+                termuxAPIPreference.setVisible(preferences != null);
+            }
+        }
+
+        private void configureTermuxFloatPreference(@NonNull Context context) {
+            Preference termuxFloatPreference = findPreference("termux_float");
+            if (termuxFloatPreference != null) {
+                TermuxFloatAppSharedPreferences preferences = TermuxFloatAppSharedPreferences.build(context, false);
+                // If failed to get app preferences, then likely app is not installed, so do not show its preference
+                termuxFloatPreference.setVisible(preferences != null);
+            }
+        }
+
+        private void configureTermuxTaskerPreference(@NonNull Context context) {
+            Preference termuxTaskerPreference = findPreference("termux_tasker");
+            if (termuxTaskerPreference != null) {
+                TermuxTaskerAppSharedPreferences preferences = TermuxTaskerAppSharedPreferences.build(context, false);
+                // If failed to get app preferences, then likely app is not installed, so do not show its preference
+                termuxTaskerPreference.setVisible(preferences != null);
+            }
+        }
+
+        private void configureTermuxWidgetPreference(@NonNull Context context) {
+            Preference termuxWidgetPreference = findPreference("termux_widget");
+            if (termuxWidgetPreference != null) {
+                TermuxWidgetAppSharedPreferences preferences = TermuxWidgetAppSharedPreferences.build(context, false);
+                // If failed to get app preferences, then likely app is not installed, so do not show its preference
+                termuxWidgetPreference.setVisible(preferences != null);
+            }
+        }
+
+        private void configureAboutPreference(@NonNull Context context) {
+            Preference aboutPreference = findPreference("about");
+            if (aboutPreference != null) {
+                aboutPreference.setOnPreferenceClickListener(preference -> {
+                    new Thread() {
+                        @Override
+                        public void run() {
+                            String title = getString(R.string.about_preference_title);
+
+                            StringBuilder aboutString = new StringBuilder();
+                            aboutString.append(TermuxUtils.getAppInfoMarkdownString(context, TermuxUtils.AppInfoMode.TERMUX_AND_PLUGIN_PACKAGES));
+                            aboutString.append("\n\n").append(AndroidUtils.getDeviceInfoMarkdownString(context, true));
+                            aboutString.append("\n\n").append(TermuxUtils.getImportantLinksMarkdownString(context));
+
+                            String userActionName = UserAction.ABOUT.getName();
+
+                            ReportInfo reportInfo = new ReportInfo(userActionName,
+                                TermuxConstants.TERMUX_APP.TERMUX_SETTINGS_ACTIVITY_NAME, title);
+                            reportInfo.setReportString(aboutString.toString());
+                            reportInfo.setReportSaveFileLabelAndPath(userActionName,
+                                Environment.getExternalStorageDirectory() + "/" +
+                                    FileUtils.sanitizeFileName(TermuxConstants.TERMUX_APP_NAME + "-" + userActionName + ".log", true, true));
+
+                            ReportActivity.NewInstanceResult result = ReportActivity.newInstance(context, reportInfo);
+                            if (result != null && result.contentIntent != null) {
+                                result.contentIntent.setFlags(android.content.Intent.FLAG_ACTIVITY_SINGLE_TOP | android.content.Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                                new android.os.Handler(android.os.Looper.getMainLooper()).post(() -> context.startActivity(result.contentIntent));
+                            }
+                        }
+                    }.start();
+
+                    return true;
+                });
+            }
+        }
+
+        private void configureDonatePreference(@NonNull Context context) {
+            Preference donatePreference = findPreference("donate");
+            if (donatePreference != null) {
+                String signingCertificateSHA256Digest = PackageUtils.getSigningCertificateSHA256DigestForPackage(context);
+                if (signingCertificateSHA256Digest != null) {
+                    // If APK is a Google Playstore release, then do not show the donation link
+                    // since Termux isn't exempted from the playstore policy donation links restriction
+                    // Check Fund solicitations: https://pay.google.com/intl/en_in/about/policy/
+                    String apkRelease = TermuxUtils.getAPKRelease(signingCertificateSHA256Digest);
+                    if (apkRelease == null || apkRelease.equals(TermuxConstants.APK_RELEASE_GOOGLE_PLAYSTORE_SIGNING_CERTIFICATE_SHA256_DIGEST)) {
+                        donatePreference.setVisible(false);
+                        return;
+                    } else {
+                        donatePreference.setVisible(true);
+                    }
+                }
+
+                donatePreference.setOnPreferenceClickListener(preference -> {
+                    ShareUtils.openUrl(context, TermuxConstants.TERMUX_DONATE_URL);
+                    return true;
+                });
+            }
+        }
+    }
+
+}
