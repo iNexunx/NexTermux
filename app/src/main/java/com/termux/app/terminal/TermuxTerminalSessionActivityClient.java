@@ -592,6 +592,7 @@ public class TermuxTerminalSessionActivityClient extends TermuxTerminalSessionCl
 
             Typeface newTypeface = (fontFile.exists() && fontFile.length() > 0) ? Typeface.createFromFile(fontFile) : getM3Typeface();
             mActivity.getTerminalView().setTypeface(newTypeface);
+            com.termux.app.theme.TerminalWallpaperHelper.applyToActivity(mActivity);
         } catch (Exception e) {
             Logger.logStackTraceWithMessage(LOG_TAG, "Error in checkForFontAndColors()", e);
         }

@@ -97,13 +97,20 @@ public final class TerminalWallpaperHelper {
 
         if (terminalView == null || contentContainer == null || wallpaperView == null) return;
 
+        View wallpaperContainer = ta.findViewById(R.id.terminal_wallpaper_container);
+
         if (!hasWallpaper(ta)) {
             wallpaperView.setImageDrawable(null);
             wallpaperView.setVisibility(View.GONE);
-            if (wallpaperOverlay != null) wallpaperOverlay.setVisibility(View.GONE);
+            if (wallpaperOverlay != null) {
+                wallpaperOverlay.setBackground(null);
+                wallpaperOverlay.setVisibility(View.GONE);
+            }
             contentContainer.setBackground(null);
+            if (wallpaperContainer != null) wallpaperContainer.setBackground(null);
             terminalView.setBackground(null);
             terminalView.setTerminalBackgroundAlpha(1f);
+            terminalView.invalidate();
             return;
         }
 
@@ -125,8 +132,11 @@ public final class TerminalWallpaperHelper {
             wallpaperOverlay.setVisibility(View.VISIBLE);
         }
 
-        contentContainer.setBackgroundColor(terminalBg);
-        terminalView.setBackgroundColor(android.graphics.Color.TRANSPARENT);
+        // Container must be transparent so the wallpaper image behind the terminal is visible.
+        // The overlay above the image provides readability tint; TerminalRenderer clears with alpha 0.
+        contentContainer.setBackground(null);
+        if (wallpaperContainer != null) wallpaperContainer.setBackground(null);
+        terminalView.setBackground(null);
         terminalView.setTerminalBackgroundAlpha(0f);
         terminalView.invalidate();
     }
