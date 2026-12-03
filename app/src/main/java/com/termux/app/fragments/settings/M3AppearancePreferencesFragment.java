@@ -74,12 +74,12 @@ public class M3AppearancePreferencesFragment extends M3PreferenceFragment {
         final androidx.appcompat.app.AlertDialog[] dlg = new androidx.appcompat.app.AlertDialog[1];
         boolean has = TerminalWallpaperHelper.hasWallpaper(ctx);
 
-        addWallpaperAction(items, R.drawable.ic_m3_wallpaper, getString(has ? R.string.m3_terminal_wallpaper_change : R.string.m3_terminal_wallpaper_pick), () -> {
-            if (dlg[0] != null) dlg[0].dismiss();
-            try { mWallpaperPicker.launch(new String[]{"image/*"}); }
-            catch (Throwable t) { Toast.makeText(ctx, R.string.m3_terminal_wallpaper_failed, Toast.LENGTH_SHORT).show(); }
-        });
         if (has) {
+            addWallpaperAction(items, R.drawable.ic_m3_wallpaper, getString(R.string.m3_terminal_wallpaper_change), () -> {
+                if (dlg[0] != null) dlg[0].dismiss();
+                try { mWallpaperPicker.launch(new String[]{"image/*"}); }
+                catch (Throwable t) { Toast.makeText(ctx, R.string.m3_terminal_wallpaper_failed, Toast.LENGTH_SHORT).show(); }
+            });
             addWallpaperAction(items, R.drawable.ic_m3_restart, getString(R.string.m3_terminal_wallpaper_remove), () -> {
                 TerminalWallpaperHelper.clearWallpaper(ctx);
                 Preference p = findPreference("m3_terminal_wallpaper");
@@ -88,15 +88,13 @@ public class M3AppearancePreferencesFragment extends M3PreferenceFragment {
                 Toast.makeText(ctx, R.string.m3_terminal_wallpaper_cleared, Toast.LENGTH_SHORT).show();
                 if (dlg[0] != null) dlg[0].dismiss();
             });
+        } else {
+            addWallpaperAction(items, R.drawable.ic_m3_wallpaper, getString(R.string.m3_terminal_wallpaper_pick), () -> {
+                if (dlg[0] != null) dlg[0].dismiss();
+                try { mWallpaperPicker.launch(new String[]{"image/*"}); }
+                catch (Throwable t) { Toast.makeText(ctx, R.string.m3_terminal_wallpaper_failed, Toast.LENGTH_SHORT).show(); }
+            });
         }
-        addWallpaperAction(items, R.drawable.ic_m3_restart, getString(R.string.m3_terminal_wallpaper_reset), () -> {
-            TerminalWallpaperHelper.clearWallpaper(ctx);
-            Preference p = findPreference("m3_terminal_wallpaper");
-            if (p != null) updateWallpaperSummary(p);
-            com.termux.app.TermuxActivity.updateTermuxActivityStyling(ctx, true);
-            Toast.makeText(ctx, R.string.m3_terminal_wallpaper_cleared, Toast.LENGTH_SHORT).show();
-            if (dlg[0] != null) dlg[0].dismiss();
-        });
 
         dlg[0] = new com.google.android.material.dialog.MaterialAlertDialogBuilder(ctx).setView(content).create();
         try { com.termux.shared.view.M3DialogUtils.applyM3Window(dlg[0], true); } catch (Throwable ignored) {}

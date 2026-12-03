@@ -28,7 +28,14 @@ public final class TerminalWallpaperHelper {
     public static final String PREF_WALLPAPER_URI = "m3_terminal_wallpaper_uri";
     private static final String WALLPAPER_FILE = "terminal_wallpaper.jpg";
 
+    private static Bitmap sCachedWallpaperBitmap;
+    private static int sCachedWallpaperOverlayColor;
+
     private TerminalWallpaperHelper() {}
+
+    public static Bitmap getCachedWallpaperBitmap() { return sCachedWallpaperBitmap; }
+
+    public static int getCachedWallpaperOverlayColor() { return sCachedWallpaperOverlayColor; }
 
     public static String getWallpaperUri(Context context) {
         if (context == null) return "";
@@ -94,24 +101,27 @@ public final class TerminalWallpaperHelper {
         View contentContainer = ta.findViewById(R.id.terminal_content_container);
         ImageView wallpaperView = ta.findViewById(R.id.terminal_wallpaper_image);
         View wallpaperOverlay = ta.findViewById(R.id.terminal_wallpaper_overlay);
-
-        if (terminalView == null || contentContainer == null || wallpaperView == null) return;
-
         View wallpaperContainer = ta.findViewById(R.id.terminal_wallpaper_container);
+        boolean hasViews = terminalView != null && contentContainer != null && wallpaperView != null;
 
         if (!hasWallpaper(ta)) {
-            wallpaperView.setImageDrawable(null);
-            wallpaperView.setVisibility(View.GONE);
-            if (wallpaperOverlay != null) {
-                wallpaperOverlay.setBackground(null);
-                wallpaperOverlay.setVisibility(View.GONE);
+            sCachedWallpaperBitmap = null;
+            sCachedWallpaperOverlayColor = 0;
+            if (hasViews) {
+                wallpaperView.setImageDrawable(null);
+                wallpaperView.setVisibility(View.GONE);
+                if (wallpaperOverlay != null) {
+                    wallpaperOverlay.setBackground(null);
+                    wallpaperOverlay.setVisibility(View.GONE);
+                }
+                contentContainer.setBackground(null);
+                if (wallpaperContainer != null) wallpaperContainer.setBackground(null);
+                terminalView.setBackground(null);
+                terminalView.setTerminalWallpaper(null, 0);
+                terminalView.setTerminalBackgroundAlpha(1f);
+                terminalView.invalidate();
             }
-            contentContainer.setBackground(null);
-            if (wallpaperContainer != null) wallpaperContainer.setBackground(null);
-            terminalView.setBackground(null);
-            terminalView.setTerminalWallpaper(null, 0);
-            terminalView.setTerminalBackgroundAlpha(1f);
-            terminalView.invalidate();
+            ta.refreshSessionStrip();
             return;
         }
 
@@ -122,23 +132,27 @@ public final class TerminalWallpaperHelper {
             return;
         }
 
-        wallpaperView.setImageBitmap(bitmap);
-        wallpaperView.setScaleType(ImageView.ScaleType.CENTER_CROP);
-        wallpaperView.setVisibility(View.VISIBLE);
-
         int terminalBg = getTerminalBackgroundColor(terminalView);
         int overlayColor = withAlpha(terminalBg, 0x66);
-        if (wallpaperOverlay != null) {
-            wallpaperOverlay.setBackgroundColor(overlayColor);
-            wallpaperOverlay.setVisibility(View.VISIBLE);
-        }
+        sCachedWallpaperBitmap = bitmap;
+        sCachedWallpaperOverlayColor = overlayColor;
 
-        contentContainer.setBackground(null);
-        if (wallpaperContainer != null) wallpaperContainer.setBackground(null);
-        terminalView.setBackground(null);
-        terminalView.setTerminalWallpaper(bitmap, overlayColor);
-        terminalView.setTerminalBackgroundAlpha(0f);
-        terminalView.invalidate();
+        if (hasViews) {
+            wallpaperView.setImageBitmap(bitmap);
+            wallpaperView.setScaleType(ImageView.ScaleType.CENTER_CROP);
+            wallpaperView.setVisibility(View.VISIBLE);
+            if (wallpaperOverlay != null) {
+                wallpaperOverlay.setBackgroundColor(overlayColor);
+                wallpaperOverlay.setVisibility(View.VISIBLE);
+            }
+            contentContainer.setBackground(null);
+            if (wallpaperContainer != null) wallpaperContainer.setBackground(null);
+            terminalView.setBackground(null);
+            terminalView.setTerminalWallpaper(bitmap, overlayColor);
+            terminalView.setTerminalBackgroundAlpha(0f);
+            terminalView.invalidate();
+        }
+        ta.refreshSessionStrip();
     }
 
     private static Bitmap decodeWallpaper(File file) {

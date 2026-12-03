@@ -1,13 +1,16 @@
 package com.termux.app.terminal;
 
 import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
+import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.RectF;
 import android.graphics.Typeface;
 import android.view.View;
 
+import com.termux.app.theme.TerminalWallpaperHelper;
 import com.termux.terminal.TerminalEmulator;
 import com.termux.terminal.TerminalSession;
 import com.termux.terminal.TextStyle;
@@ -19,6 +22,9 @@ public class MiniTerminalPipView extends View {
     private TerminalSession mSession;
     private final TerminalRenderer mRenderer;
     private final Paint mBgPaint = new Paint();
+    private final Paint mWallpaperPaint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
+    private final Paint mWallpaperOverlayPaint = new Paint();
+    private final Matrix mWallpaperMatrix = new Matrix();
     private final Paint mBorderPaint = new Paint();
     private final Path mShapePath = new Path();
     private final Path mBorderPath = new Path();
@@ -29,6 +35,7 @@ public class MiniTerminalPipView extends View {
         mRenderer = new TerminalRenderer(12, Typeface.MONOSPACE);
         mBgPaint.setStyle(Paint.Style.FILL);
         mBgPaint.setAntiAlias(true);
+        mWallpaperOverlayPaint.setStyle(Paint.Style.FILL);
         mBorderPaint.setStyle(Paint.Style.STROKE);
         mBorderPaint.setStrokeWidth(dp(1f));
         mBorderPaint.setAntiAlias(true);
@@ -70,16 +77,26 @@ public class MiniTerminalPipView extends View {
     protected void onDraw(Canvas canvas) {
         canvas.save();
         canvas.clipPath(mShapePath);
+        Bitmap wallpaper = TerminalWallpaperHelper.getCachedWallpaperBitmap();
+        mRenderer.mWallpaperBitmap = null;
+        mRenderer.mWallpaperOverlayColor = 0;
+        mRenderer.mSkipBackgroundDraw = wallpaper != null;
+        if (wallpaper != null) {
+            drawPipWallpaper(canvas, wallpaper, TerminalWallpaperHelper.getCachedWallpaperOverlayColor());
+        }
         TerminalEmulator emulator = (mSession != null) ? mSession.getEmulator() : null;
         if (emulator == null) {
-            mBgPaint.setColor(getOnSurfaceColor());
-            canvas.drawRect(0, 0, getWidth(), getHeight(), mBgPaint);
+            if (wallpaper == null) {
+                mBgPaint.setColor(getOnSurfaceColor());
+                canvas.drawRect(0, 0, getWidth(), getHeight(), mBgPaint);
+            }
         } else {
-            int bgColor = emulator.mColors.mCurrentColors[TextStyle.COLOR_INDEX_BACKGROUND];
-            mBgPaint.setColor(bgColor);
-            canvas.drawRect(0, 0, getWidth(), getHeight(), mBgPaint);
+            if (wallpaper == null) {
+                int bgColor = emulator.mColors.mCurrentColors[TextStyle.COLOR_INDEX_BACKGROUND];
+                mBgPaint.setColor(bgColor);
+                canvas.drawRect(0, 0, getWidth(), getHeight(), mBgPaint);
+            }
             float rendererW = mRenderer.getFontWidth() * emulator.mColumns;
-            // TerminalRenderer draws rows over mFontLineSpacing*mRows plus the top ascent/baseline offset.
             float rendererH = mRenderer.getFontLineSpacing() * emulator.mRows + mRenderer.mFontLineSpacingAndAscent;
             if (rendererW > 0 && rendererH > 0) {
                 float pad = dp(4f);
@@ -95,6 +112,25 @@ public class MiniTerminalPipView extends View {
         canvas.restore();
         mBorderPaint.setColor(mIsActive ? getPrimaryColor() : getOnSurfaceColor());
         canvas.drawPath(mBorderPath, mBorderPaint);
+    }
+
+    private void drawPipWallpaper(Canvas canvas, Bitmap bitmap, int overlayColor) {
+        int bitmapWidth = bitmap.getWidth();
+        int bitmapHeight = bitmap.getHeight();
+        int width = getWidth();
+        int height = getHeight();
+        if (bitmapWidth <= 0 || bitmapHeight <= 0 || width <= 0 || height <= 0) return;
+        float scale = Math.max((float) width / bitmapWidth, (float) height / bitmapHeight);
+        float scaledWidth = bitmapWidth * scale;
+        float scaledHeight = bitmapHeight * scale;
+        mWallpaperMatrix.reset();
+        mWallpaperMatrix.setScale(scale, scale);
+        mWallpaperMatrix.postTranslate((width - scaledWidth) / 2f, (height - scaledHeight) / 2f);
+        canvas.drawBitmap(bitmap, mWallpaperMatrix, mWallpaperPaint);
+        if (overlayColor != 0) {
+            mWallpaperOverlayPaint.setColor(overlayColor);
+            canvas.drawRect(0, 0, width, height, mWallpaperOverlayPaint);
+        }
     }
 
     private int getOnSurfaceColor() {

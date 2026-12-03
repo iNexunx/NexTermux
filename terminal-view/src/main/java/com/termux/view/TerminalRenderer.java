@@ -35,6 +35,7 @@ public final class TerminalRenderer {
 
     private final float[] asciiMeasures = new float[127];
     public float mBackgroundAlpha = 1f;
+    public boolean mSkipBackgroundDraw = false;
     public Bitmap mWallpaperBitmap;
     public int mWallpaperOverlayColor;
     private final Paint mWallpaperPaint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
@@ -74,18 +75,18 @@ public final class TerminalRenderer {
         final int[] palette = mEmulator.mColors.mCurrentColors;
         final int cursorShape = mEmulator.getCursorStyle();
 
-        // Always clear the full canvas with the effective terminal background. Without this, stale
-        // pixels remain on resize/reflow/clear (top/bottom gaps, keyboard inset changes, etc.).
-        int bgColor = reverseVideo ? palette[TextStyle.COLOR_INDEX_FOREGROUND] : palette[TextStyle.COLOR_INDEX_BACKGROUND];
-        if (mWallpaperBitmap != null) {
-            canvas.drawColor(bgColor | 0xFF000000, PorterDuff.Mode.SRC);
-            drawWallpaper(canvas);
-        } else {
-            if (mBackgroundAlpha < 1f) {
-                int a = Math.max(0, Math.min(255, Math.round(255 * mBackgroundAlpha)));
-                bgColor = (bgColor & 0x00FFFFFF) | (a << 24);
+        if (!mSkipBackgroundDraw) {
+            int bgColor = reverseVideo ? palette[TextStyle.COLOR_INDEX_FOREGROUND] : palette[TextStyle.COLOR_INDEX_BACKGROUND];
+            if (mWallpaperBitmap != null) {
+                canvas.drawColor(bgColor | 0xFF000000, PorterDuff.Mode.SRC);
+                drawWallpaper(canvas);
+            } else {
+                if (mBackgroundAlpha < 1f) {
+                    int a = Math.max(0, Math.min(255, Math.round(255 * mBackgroundAlpha)));
+                    bgColor = (bgColor & 0x00FFFFFF) | (a << 24);
+                }
+                canvas.drawColor(bgColor, PorterDuff.Mode.SRC);
             }
-            canvas.drawColor(bgColor, PorterDuff.Mode.SRC);
         }
 
         float heightOffset = mFontLineSpacingAndAscent;
