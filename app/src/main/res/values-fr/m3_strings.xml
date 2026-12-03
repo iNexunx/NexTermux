@@ -117,14 +117,14 @@
     <string name="m3_session_running">En cours</string>
     <string name="m3_session_switch">Passer à la session</string>
 <string name="m3_packages_tab_installed">Installés</string><string name="m3_packages_tab_available">Disponibles</string><string name="m3_packages_count">%1$d sur %2$d paquets</string><string name="m3_packages_installed">Installé</string><string name="m3_packages_installed_repo">Installé · Dépôt Termux</string><string name="m3_packages_repo">Dépôt Termux</string><string name="m3_packages_version">Version : %1$s</string><string name="m3_packages_repo_info">Dépôt : Dépôt de paquets Termux
-pkg.termux.dev</string><string name="m3_packages_cmd_install">Commande : pkg install -y %1$s</string><string name="m3_packages_cmd_uninstall">Commande : pkg uninstall -y %1$s</string><string name="m3_packages_install">Installer</string><string name="m3_packages_reinstall">Réinstaller</string><string name="m3_packages_uninstall">Désinstaller</string><string name="m3_packages_tab_projects">Projets</string><string name="m3_packages_project_install">Installer le projet</string><string name="m3_packages_project_warning">Projet tiers : installe du code depuis GitHub. Vérifiez le dépôt avant de continuer.</string><string name="m3_packages_project_repo">Dépôt : %1$s</string><string name="m3_packages_project_cmd">Commande : %1$s</string><string name="m3_packages_project_count">%1$d sur %2$d projets</string><string name="m3_packages_install_failed">Échec de l’installation : %1$s. La session a été conservée.</string>    <string name="m3_terminal_wallpaper_title">Fond d'écran du terminal</string>
+pkg.termux.dev</string><string name="m3_packages_cmd_install">Commande : pkg install -y %1$s</string><string name="m3_packages_cmd_uninstall">Commande : pkg uninstall -y %1$s</string><string name="m3_packages_install">Installer</string><string name="m3_packages_reinstall">Réinstaller</string><string name="m3_packages_uninstall">Désinstaller</string><string name="m3_packages_tab_projects">Projets</string><string name="m3_packages_project_install">Installer le projet</string><string name="m3_packages_project_warning">Projet tiers : installe du code depuis GitHub. Vérifiez le dépôt avant de continuer.</string><string name="m3_packages_project_repo">Dépôt : %1$s</string><string name="m3_packages_project_cmd">Commande : %1$s</string><string name="m3_packages_project_count">%1$d sur %2$d projets</string><string name="m3_packages_install_failed">Échec de l’installation : %1$s. La session a été conservée.</string>    <string name="m3_terminal_wallpaper_title">Fond d\'écran du terminal</string>
     <string name="m3_terminal_wallpaper_summary_default">Utiliser le fond par défaut de la console</string>
-    <string name="m3_terminal_wallpaper_summary_set">Fond d'écran personnalisé actif</string>
+    <string name="m3_terminal_wallpaper_summary_set">Fond d\'écran personnalisé actif</string>
     <string name="m3_terminal_wallpaper_pick">Sélectionner une image</string>
-    <string name="m3_terminal_wallpaper_change">Changer l'image</string>
-    <string name="m3_terminal_wallpaper_remove">Supprimer le fond d'écran</string>
+    <string name="m3_terminal_wallpaper_change">Changer l\'image</string>
+    <string name="m3_terminal_wallpaper_remove">Supprimer le fond d\'écran</string>
     <string name="m3_terminal_wallpaper_reset">Rétablir par défaut</string>
-    <string name="m3_terminal_wallpaper_dialog">Fond d'écran</string>
-    <string name="m3_terminal_wallpaper_failed">Impossible d'appliquer le fond d'écran</string>
-    <string name="m3_terminal_wallpaper_cleared">Fond d'écran réinitialisé</string>
+    <string name="m3_terminal_wallpaper_dialog">Fond d\'écran</string>
+    <string name="m3_terminal_wallpaper_failed">Impossible d\'appliquer le fond d\'écran</string>
+    <string name="m3_terminal_wallpaper_cleared">Fond d\'écran réinitialisé</string>
 </resources>
