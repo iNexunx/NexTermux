@@ -1,6 +1,8 @@
 package com.termux.view;
 
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
+import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.PorterDuff;
 import android.graphics.Typeface;
@@ -33,6 +35,11 @@ public final class TerminalRenderer {
 
     private final float[] asciiMeasures = new float[127];
     public float mBackgroundAlpha = 1f;
+    public Bitmap mWallpaperBitmap;
+    public int mWallpaperOverlayColor;
+    private final Paint mWallpaperPaint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
+    private final Paint mWallpaperOverlayPaint = new Paint();
+    private final Matrix mWallpaperMatrix = new Matrix();
 
     public TerminalRenderer(int textSize, Typeface typeface) {
         mTextSize = textSize;
@@ -70,11 +77,16 @@ public final class TerminalRenderer {
         // Always clear the full canvas with the effective terminal background. Without this, stale
         // pixels remain on resize/reflow/clear (top/bottom gaps, keyboard inset changes, etc.).
         int bgColor = reverseVideo ? palette[TextStyle.COLOR_INDEX_FOREGROUND] : palette[TextStyle.COLOR_INDEX_BACKGROUND];
-        if (mBackgroundAlpha < 1f) {
-            int a = Math.max(0, Math.min(255, Math.round(255 * mBackgroundAlpha)));
-            bgColor = (bgColor & 0x00FFFFFF) | (a << 24);
+        if (mWallpaperBitmap != null) {
+            canvas.drawColor(bgColor | 0xFF000000, PorterDuff.Mode.SRC);
+            drawWallpaper(canvas);
+        } else {
+            if (mBackgroundAlpha < 1f) {
+                int a = Math.max(0, Math.min(255, Math.round(255 * mBackgroundAlpha)));
+                bgColor = (bgColor & 0x00FFFFFF) | (a << 24);
+            }
+            canvas.drawColor(bgColor, PorterDuff.Mode.SRC);
         }
-        canvas.drawColor(bgColor, PorterDuff.Mode.SRC);
 
         float heightOffset = mFontLineSpacingAndAscent;
         for (int row = topRow; row < endRow; row++) {
@@ -251,6 +263,29 @@ public final class TerminalRenderer {
         }
 
         if (savedMatrix) canvas.restore();
+    }
+
+    private void drawWallpaper(Canvas canvas) {
+        int width = canvas.getWidth();
+        int height = canvas.getHeight();
+        int bitmapWidth = mWallpaperBitmap.getWidth();
+        int bitmapHeight = mWallpaperBitmap.getHeight();
+        if (width <= 0 || height <= 0 || bitmapWidth <= 0 || bitmapHeight <= 0) return;
+
+        float scale = Math.max((float) width / bitmapWidth, (float) height / bitmapHeight);
+        mWallpaperMatrix.reset();
+        mWallpaperMatrix.setScale(scale, scale);
+        mWallpaperMatrix.postTranslate((width - bitmapWidth * scale) / 2f, (height - bitmapHeight * scale) / 2f);
+
+        mWallpaperPaint.setColor(0xFFFFFFFF);
+        mWallpaperPaint.setAlpha(255);
+        canvas.drawBitmap(mWallpaperBitmap, mWallpaperMatrix, mWallpaperPaint);
+
+        if (mWallpaperOverlayColor != 0) {
+            mWallpaperOverlayPaint.setColor(mWallpaperOverlayColor);
+            mWallpaperOverlayPaint.setStyle(Paint.Style.FILL);
+            canvas.drawRect(0, 0, width, height, mWallpaperOverlayPaint);
+        }
     }
 
     public float getFontWidth() {

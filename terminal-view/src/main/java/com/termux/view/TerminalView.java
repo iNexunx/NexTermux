@@ -6,6 +6,7 @@ import android.app.Activity;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Typeface;
 import android.os.Build;
@@ -50,6 +51,8 @@ public final class TerminalView extends View {
 
     /** Alpha for default terminal background cells; 0 makes wallpaper visible behind terminal. */
     private float mTerminalBackgroundAlpha = 1f;
+    private Bitmap mTerminalWallpaper;
+    private int mTerminalWallpaperOverlayColor;
 
     /** The currently displayed terminal session, whose emulator is {@link #mEmulator}. */
     public TerminalSession mTermSession;
@@ -520,12 +523,16 @@ public final class TerminalView extends View {
     public void setTextSize(int textSize) {
         mRenderer = new TerminalRenderer(textSize, mRenderer == null ? Typeface.MONOSPACE : mRenderer.mTypeface);
         mRenderer.mBackgroundAlpha = mTerminalBackgroundAlpha;
+        mRenderer.mWallpaperBitmap = mTerminalWallpaper;
+        mRenderer.mWallpaperOverlayColor = mTerminalWallpaperOverlayColor;
         updateSize();
     }
 
     public void setTypeface(Typeface newTypeface) {
         mRenderer = new TerminalRenderer(mRenderer.mTextSize, newTypeface);
         mRenderer.mBackgroundAlpha = mTerminalBackgroundAlpha;
+        mRenderer.mWallpaperBitmap = mTerminalWallpaper;
+        mRenderer.mWallpaperOverlayColor = mTerminalWallpaperOverlayColor;
         updateSize();
         invalidate();
     }
@@ -536,6 +543,16 @@ public final class TerminalView extends View {
         invalidate();
     }
 
+    public void setTerminalWallpaper(Bitmap bitmap, int overlayColor) {
+        mTerminalWallpaper = bitmap;
+        mTerminalWallpaperOverlayColor = overlayColor;
+        if (mRenderer != null) {
+            mRenderer.mWallpaperBitmap = bitmap;
+            mRenderer.mWallpaperOverlayColor = overlayColor;
+        }
+        invalidate();
+    }
+
     @Override
     public boolean onCheckIsTextEditor() {
         return true;
@@ -543,7 +560,7 @@ public final class TerminalView extends View {
 
     @Override
     public boolean isOpaque() {
-        return mTerminalBackgroundAlpha >= 1f;
+        return mTerminalBackgroundAlpha >= 1f || mTerminalWallpaper != null;
     }
 
     /**
@@ -1050,6 +1067,8 @@ public final class TerminalView extends View {
             }
 
             mRenderer.mBackgroundAlpha = mTerminalBackgroundAlpha;
+            mRenderer.mWallpaperBitmap = mTerminalWallpaper;
+            mRenderer.mWallpaperOverlayColor = mTerminalWallpaperOverlayColor;
             mRenderer.render(mEmulator, canvas, mTopRow, sel[0], sel[1], sel[2], sel[3]);
 
             // render the text selection handles

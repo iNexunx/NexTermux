@@ -109,6 +109,7 @@ public final class TerminalWallpaperHelper {
             contentContainer.setBackground(null);
             if (wallpaperContainer != null) wallpaperContainer.setBackground(null);
             terminalView.setBackground(null);
+            terminalView.setTerminalWallpaper(null, 0);
             terminalView.setTerminalBackgroundAlpha(1f);
             terminalView.invalidate();
             return;
@@ -132,11 +133,10 @@ public final class TerminalWallpaperHelper {
             wallpaperOverlay.setVisibility(View.VISIBLE);
         }
 
-        // Container must be transparent so the wallpaper image behind the terminal is visible.
-        // The overlay above the image provides readability tint; TerminalRenderer clears with alpha 0.
         contentContainer.setBackground(null);
         if (wallpaperContainer != null) wallpaperContainer.setBackground(null);
         terminalView.setBackground(null);
+        terminalView.setTerminalWallpaper(bitmap, overlayColor);
         terminalView.setTerminalBackgroundAlpha(0f);
         terminalView.invalidate();
     }
