@@ -60,9 +60,25 @@
                 </com.google.android.material.card.MaterialCardView>
 
                 <FrameLayout
+                    android:id="@+id/terminal_wallpaper_container"
                     android:layout_width="match_parent"
                     android:layout_height="0dp"
                     android:layout_weight="1">
+
+                    <ImageView
+                        android:id="@+id/terminal_wallpaper_image"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:importantForAccessibility="no"
+                        android:scaleType="centerCrop"
+                        android:visibility="gone" />
+
+                    <View
+                        android:id="@+id/terminal_wallpaper_overlay"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:importantForAccessibility="no"
+                        android:visibility="gone" />
 
                     <com.termux.view.TerminalView
                         android:id="@+id/terminal_view"

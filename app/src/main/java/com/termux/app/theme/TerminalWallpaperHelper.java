@@ -1,0 +1,166 @@
+package com.termux.app.theme;
+
+import android.app.Activity;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.Canvas;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.Drawable;
+import android.net.Uri;
+import android.view.View;
+import android.widget.ImageView;
+
+import androidx.preference.PreferenceManager;
+
+import com.termux.R;
+import com.termux.app.TermuxActivity;
+import com.termux.terminal.TextStyle;
+import com.termux.view.TerminalView;
+
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.InputStream;
+
+public final class TerminalWallpaperHelper {
+
+    public static final String PREF_WALLPAPER_URI = "m3_terminal_wallpaper_uri";
+    private static final String WALLPAPER_FILE = "terminal_wallpaper.jpg";
+
+    private TerminalWallpaperHelper() {}
+
+    public static String getWallpaperUri(Context context) {
+        if (context == null) return "";
+        return PreferenceManager.getDefaultSharedPreferences(context).getString(PREF_WALLPAPER_URI, "");
+    }
+
+    public static boolean hasWallpaper(Context context) {
+        String uri = getWallpaperUri(context);
+        return uri != null && !uri.isEmpty() && getWallpaperFile(context).exists();
+    }
+
+    public static File getWallpaperFile(Context context) {
+        return new File(context.getFilesDir(), WALLPAPER_FILE);
+    }
+
+    public static boolean importWallpaper(Context context, Uri sourceUri) {
+        if (context == null || sourceUri == null) return false;
+        File target = getWallpaperFile(context);
+        File temp = new File(context.getFilesDir(), WALLPAPER_FILE + ".tmp");
+        try (InputStream in = context.getContentResolver().openInputStream(sourceUri);
+             FileOutputStream out = new FileOutputStream(temp)) {
+            if (in == null) return false;
+            byte[] buf = new byte[8192];
+            int read;
+            while ((read = in.read(buf)) != -1) out.write(buf, 0, read);
+            out.flush();
+            if (target.exists() && !target.delete()) {
+                // best effort; rename may still succeed on some filesystems
+            }
+            if (!temp.renameTo(target)) {
+                try (InputStream in2 = new java.io.FileInputStream(temp);
+                     FileOutputStream out2 = new FileOutputStream(target)) {
+                    while ((read = in2.read(buf)) != -1) out2.write(buf, 0, read);
+                }
+                //noinspection ResultOfMethodCallIgnored
+                temp.delete();
+            }
+            PreferenceManager.getDefaultSharedPreferences(context).edit()
+                .putString(PREF_WALLPAPER_URI, Uri.fromFile(target).toString())
+                .apply();
+            return true;
+        } catch (Throwable ignored) {
+            //noinspection ResultOfMethodCallIgnored
+            temp.delete();
+            return false;
+        }
+    }
+
+    public static void clearWallpaper(Context context) {
+        if (context == null) return;
+        PreferenceManager.getDefaultSharedPreferences(context).edit().remove(PREF_WALLPAPER_URI).apply();
+        File file = getWallpaperFile(context);
+        if (file.exists()) {
+            //noinspection ResultOfMethodCallIgnored
+            file.delete();
+        }
+    }
+
+    public static void applyToActivity(Activity activity) {
+        if (!(activity instanceof TermuxActivity)) return;
+        TermuxActivity ta = (TermuxActivity) activity;
+        TerminalView terminalView = ta.findViewById(R.id.terminal_view);
+        View contentContainer = ta.findViewById(R.id.terminal_content_container);
+        ImageView wallpaperView = ta.findViewById(R.id.terminal_wallpaper_image);
+        View wallpaperOverlay = ta.findViewById(R.id.terminal_wallpaper_overlay);
+
+        if (terminalView == null || contentContainer == null || wallpaperView == null) return;
+
+        if (!hasWallpaper(ta)) {
+            wallpaperView.setImageDrawable(null);
+            wallpaperView.setVisibility(View.GONE);
+            if (wallpaperOverlay != null) wallpaperOverlay.setVisibility(View.GONE);
+            contentContainer.setBackground(null);
+            terminalView.setBackground(null);
+            terminalView.setTerminalBackgroundAlpha(1f);
+            return;
+        }
+
+        Bitmap bitmap = decodeWallpaper(getWallpaperFile(ta));
+        if (bitmap == null) {
+            clearWallpaper(ta);
+            applyToActivity(activity);
+            return;
+        }
+
+        wallpaperView.setImageBitmap(bitmap);
+        wallpaperView.setScaleType(ImageView.ScaleType.CENTER_CROP);
+        wallpaperView.setVisibility(View.VISIBLE);
+
+        int terminalBg = getTerminalBackgroundColor(terminalView);
+        int overlayColor = withAlpha(terminalBg, 0x66);
+        if (wallpaperOverlay != null) {
+            wallpaperOverlay.setBackgroundColor(overlayColor);
+            wallpaperOverlay.setVisibility(View.VISIBLE);
+        }
+
+        contentContainer.setBackgroundColor(terminalBg);
+        terminalView.setBackgroundColor(android.graphics.Color.TRANSPARENT);
+        terminalView.setTerminalBackgroundAlpha(0f);
+        terminalView.invalidate();
+    }
+
+    private static Bitmap decodeWallpaper(File file) {
+        try {
+            BitmapFactory.Options bounds = new BitmapFactory.Options();
+            bounds.inJustDecodeBounds = true;
+            BitmapFactory.decodeFile(file.getAbsolutePath(), bounds);
+            int max = 1920;
+            int sample = 1;
+            while ((bounds.outWidth / sample) > max || (bounds.outHeight / sample) > max) sample *= 2;
+            BitmapFactory.Options opts = new BitmapFactory.Options();
+            opts.inSampleSize = Math.max(1, sample);
+            opts.inPreferredConfig = Bitmap.Config.ARGB_8888;
+            return BitmapFactory.decodeFile(file.getAbsolutePath(), opts);
+        } catch (Throwable ignored) {
+            return null;
+        }
+    }
+
+    private static int getTerminalBackgroundColor(TerminalView terminalView) {
+        try {
+            if (terminalView.getCurrentSession() != null && terminalView.getCurrentSession().getEmulator() != null) {
+                return terminalView.getCurrentSession().getEmulator().mColors.mCurrentColors[TextStyle.COLOR_INDEX_BACKGROUND];
+            }
+        } catch (Throwable ignored) {}
+        try {
+            return com.termux.shared.theme.ThemeUtils.getSystemAttrColor(terminalView.getContext(), android.R.attr.windowBackground, 0xFF000000);
+        } catch (Throwable ignored) {}
+        return 0xFF000000;
+    }
+
+    private static int withAlpha(int color, int alpha) {
+        return (color & 0x00FFFFFF) | (alpha << 24);
+    }
+}

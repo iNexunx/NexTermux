@@ -1,19 +1,35 @@
 package com.termux.app.fragments.settings;
 
+import android.app.Activity;
+import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.widget.Toast;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.Keep;
 import androidx.preference.ListPreference;
 import androidx.preference.Preference;
-import com.termux.app.fragments.settings.M3PreferenceFragment;
 import androidx.preference.PreferenceManager;
 
 import com.termux.R;
 import com.termux.app.theme.M3ColorUtils;
 import com.termux.app.theme.M3ThemeHelper;
+import com.termux.app.theme.TerminalWallpaperHelper;
 
 @Keep
 public class M3AppearancePreferencesFragment extends M3PreferenceFragment {
+
+    private ActivityResultLauncher<String[]> mWallpaperPicker;
+
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        mWallpaperPicker = registerForActivityResult(new ActivityResultContracts.OpenDocument(), this::onWallpaperPicked);
+    }
 
     @Override
     public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
@@ -24,7 +40,97 @@ public class M3AppearancePreferencesFragment extends M3PreferenceFragment {
         bindSummary("m3_language");
         bindSummary("terminal_font");
         bindSummary("terminal_color_scheme");
+        bindWallpaperPreference();
         bindTerminalViewSwitch("terminal_margin_adjustment");
+    }
+
+    private void bindWallpaperPreference() {
+        Preference p = findPreference("m3_terminal_wallpaper");
+        if (p == null) return;
+        updateWallpaperSummary(p);
+        p.setOnPreferenceClickListener(pref -> {
+            showWallpaperDialog();
+            return true;
+        });
+    }
+
+    private void updateWallpaperSummary(Preference p) {
+        boolean has = TerminalWallpaperHelper.hasWallpaper(requireContext());
+        p.setSummary(has ? R.string.m3_terminal_wallpaper_summary_set : R.string.m3_terminal_wallpaper_summary_default);
+    }
+
+    private void showWallpaperDialog() {
+        android.content.Context ctx = requireContext();
+        View content = LayoutInflater.from(ctx).inflate(R.layout.m3_context_menu, null, false);
+        android.widget.LinearLayout items = content.findViewById(R.id.m3_context_menu_items);
+        com.google.android.material.textview.MaterialTextView header = new com.google.android.material.textview.MaterialTextView(ctx);
+        header.setText(R.string.m3_terminal_wallpaper_dialog);
+        header.setTextAppearance(ctx, com.google.android.material.R.style.TextAppearance_MaterialComponents_Headline6);
+        header.setTextColor(com.termux.shared.theme.ThemeUtils.getSystemAttrColor(ctx, R.attr.colorOnSurface, 0xFF222222));
+        int hp = dp(4), hb = dp(12);
+        header.setPadding(hp, hp, hp, hb);
+        items.addView(header);
+
+        final androidx.appcompat.app.AlertDialog[] dlg = new androidx.appcompat.app.AlertDialog[1];
+        boolean has = TerminalWallpaperHelper.hasWallpaper(ctx);
+
+        addWallpaperAction(items, R.drawable.ic_m3_wallpaper, getString(has ? R.string.m3_terminal_wallpaper_change : R.string.m3_terminal_wallpaper_pick), () -> {
+            if (dlg[0] != null) dlg[0].dismiss();
+            try { mWallpaperPicker.launch(new String[]{"image/*"}); }
+            catch (Throwable t) { Toast.makeText(ctx, R.string.m3_terminal_wallpaper_failed, Toast.LENGTH_SHORT).show(); }
+        });
+        if (has) {
+            addWallpaperAction(items, R.drawable.ic_m3_restart, getString(R.string.m3_terminal_wallpaper_remove), () -> {
+                TerminalWallpaperHelper.clearWallpaper(ctx);
+                Preference p = findPreference("m3_terminal_wallpaper");
+                if (p != null) updateWallpaperSummary(p);
+                com.termux.app.TermuxActivity.updateTermuxActivityStyling(ctx, true);
+                Toast.makeText(ctx, R.string.m3_terminal_wallpaper_cleared, Toast.LENGTH_SHORT).show();
+                if (dlg[0] != null) dlg[0].dismiss();
+            });
+        }
+        addWallpaperAction(items, R.drawable.ic_m3_restart, getString(R.string.m3_terminal_wallpaper_reset), () -> {
+            TerminalWallpaperHelper.clearWallpaper(ctx);
+            Preference p = findPreference("m3_terminal_wallpaper");
+            if (p != null) updateWallpaperSummary(p);
+            com.termux.app.TermuxActivity.updateTermuxActivityStyling(ctx, true);
+            Toast.makeText(ctx, R.string.m3_terminal_wallpaper_cleared, Toast.LENGTH_SHORT).show();
+            if (dlg[0] != null) dlg[0].dismiss();
+        });
+
+        dlg[0] = new com.google.android.material.dialog.MaterialAlertDialogBuilder(ctx).setView(content).create();
+        try { com.termux.shared.view.M3DialogUtils.applyM3Window(dlg[0], true); } catch (Throwable ignored) {}
+        dlg[0].show();
+    }
+
+    private void addWallpaperAction(android.widget.LinearLayout items, int iconRes, String text, Runnable action) {
+        android.content.Context ctx = requireContext();
+        View item = LayoutInflater.from(ctx).inflate(R.layout.m3_context_menu_item, items, false);
+        android.widget.ImageView icon = item.findViewById(R.id.menu_item_icon);
+        icon.setImageResource(iconRes);
+        icon.setVisibility(View.VISIBLE);
+        ((android.widget.TextView) item.findViewById(R.id.menu_item_text)).setText(text);
+        item.findViewById(R.id.menu_item_switch).setVisibility(View.GONE);
+        item.setOnClickListener(v -> action.run());
+        items.addView(item);
+    }
+
+    private void onWallpaperPicked(Uri uri) {
+        if (uri == null || !isAdded()) return;
+        android.content.Context ctx = requireContext();
+        try {
+            try { ctx.getContentResolver().takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION); } catch (Throwable ignored) {}
+            boolean ok = TerminalWallpaperHelper.importWallpaper(ctx, uri);
+            if (!ok) {
+                Toast.makeText(ctx, R.string.m3_terminal_wallpaper_failed, Toast.LENGTH_SHORT).show();
+                return;
+            }
+            Preference p = findPreference("m3_terminal_wallpaper");
+            if (p != null) updateWallpaperSummary(p);
+            com.termux.app.TermuxActivity.updateTermuxActivityStyling(ctx, true);
+        } catch (Throwable t) {
+            Toast.makeText(ctx, R.string.m3_terminal_wallpaper_failed, Toast.LENGTH_SHORT).show();
+        }
     }
 
     private void bindTerminalViewSwitch(String key) {

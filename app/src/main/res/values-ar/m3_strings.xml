@@ -117,4 +117,14 @@
     <string name="m3_session_running">قيد التشغيل</string>
     <string name="m3_session_switch">التبديل إلى الجلسة</string>
 <string name="m3_packages_tab_installed">المثبتة</string><string name="m3_packages_tab_available">المتاحة</string><string name="m3_packages_count">%1$d من %2$d حزمة</string><string name="m3_packages_installed">مثبت</string><string name="m3_packages_installed_repo">مثبت · مستودع Termux</string><string name="m3_packages_repo">مستودع Termux</string><string name="m3_packages_version">الإصدار: %1$s</string><string name="m3_packages_repo_info">المستودع: مستودع حزم Termux
-pkg.termux.dev</string><string name="m3_packages_cmd_install">الأمر: pkg install -y %1$s</string><string name="m3_packages_cmd_uninstall">الأمر: pkg uninstall -y %1$s</string><string name="m3_packages_install">تثبيت</string><string name="m3_packages_reinstall">إعادة التثبيت</string><string name="m3_packages_uninstall">إلغاء التثبيت</string><string name="m3_packages_tab_projects">المشاريع</string><string name="m3_packages_project_install">تثبيت المشروع</string><string name="m3_packages_project_warning">مشروع من طرف ثالث: يثبت شيفرة من GitHub. راجع المستودع قبل المتابعة.</string><string name="m3_packages_project_repo">المستودع: %1$s</string><string name="m3_packages_project_cmd">الأمر: %1$s</string><string name="m3_packages_project_count">%1$d من %2$d مشروعًا</string><string name="m3_packages_install_failed">فشل التثبيت: %1$s. تم الاحتفاظ بالجلسة.</string></resources>
+pkg.termux.dev</string><string name="m3_packages_cmd_install">الأمر: pkg install -y %1$s</string><string name="m3_packages_cmd_uninstall">الأمر: pkg uninstall -y %1$s</string><string name="m3_packages_install">تثبيت</string><string name="m3_packages_reinstall">إعادة التثبيت</string><string name="m3_packages_uninstall">إلغاء التثبيت</string><string name="m3_packages_tab_projects">المشاريع</string><string name="m3_packages_project_install">تثبيت المشروع</string><string name="m3_packages_project_warning">مشروع من طرف ثالث: يثبت شيفرة من GitHub. راجع المستودع قبل المتابعة.</string><string name="m3_packages_project_repo">المستودع: %1$s</string><string name="m3_packages_project_cmd">الأمر: %1$s</string><string name="m3_packages_project_count">%1$d من %2$d مشروعًا</string><string name="m3_packages_install_failed">فشل التثبيت: %1$s. تم الاحتفاظ بالجلسة.</string>    <string name="m3_terminal_wallpaper_title">خلفية الطرفية</string>
+    <string name="m3_terminal_wallpaper_summary_default">استخدام خلفية وحدة التحكم الافتراضية</string>
+    <string name="m3_terminal_wallpaper_summary_set">خلفية مخصصة نشطة</string>
+    <string name="m3_terminal_wallpaper_pick">اختيار صورة</string>
+    <string name="m3_terminal_wallpaper_change">تغيير الصورة</string>
+    <string name="m3_terminal_wallpaper_remove">إزالة الخلفية</string>
+    <string name="m3_terminal_wallpaper_reset">استعادة الافتراضي</string>
+    <string name="m3_terminal_wallpaper_dialog">الخلفية</string>
+    <string name="m3_terminal_wallpaper_failed">تعذر تطبيق الخلفية</string>
+    <string name="m3_terminal_wallpaper_cleared">تمت إعادة تعيين الخلفية</string>
+</resources>

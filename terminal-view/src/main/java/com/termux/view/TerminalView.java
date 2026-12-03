@@ -48,6 +48,9 @@ public final class TerminalView extends View {
     /** Log terminal view key and IME events. */
     private static boolean TERMINAL_VIEW_KEY_LOGGING_ENABLED = false;
 
+    /** Alpha for default terminal background cells; 0 makes wallpaper visible behind terminal. */
+    private float mTerminalBackgroundAlpha = 1f;
+
     /** The currently displayed terminal session, whose emulator is {@link #mEmulator}. */
     public TerminalSession mTermSession;
     /** Our terminal emulator whose session is {@link #mTermSession}. */
@@ -516,12 +519,20 @@ public final class TerminalView extends View {
      */
     public void setTextSize(int textSize) {
         mRenderer = new TerminalRenderer(textSize, mRenderer == null ? Typeface.MONOSPACE : mRenderer.mTypeface);
+        mRenderer.mBackgroundAlpha = mTerminalBackgroundAlpha;
         updateSize();
     }
 
     public void setTypeface(Typeface newTypeface) {
         mRenderer = new TerminalRenderer(mRenderer.mTextSize, newTypeface);
+        mRenderer.mBackgroundAlpha = mTerminalBackgroundAlpha;
         updateSize();
+        invalidate();
+    }
+
+    public void setTerminalBackgroundAlpha(float alpha) {
+        mTerminalBackgroundAlpha = Math.max(0f, Math.min(1f, alpha));
+        if (mRenderer != null) mRenderer.mBackgroundAlpha = mTerminalBackgroundAlpha;
         invalidate();
     }
 
@@ -532,7 +543,7 @@ public final class TerminalView extends View {
 
     @Override
     public boolean isOpaque() {
-        return true;
+        return mTerminalBackgroundAlpha >= 1f;
     }
 
     /**

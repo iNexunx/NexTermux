@@ -44,6 +44,11 @@
             app:entryValues="@array/m3_terminal_color_scheme_values"
             app:defaultValue="termux" />
 
+        <Preference
+            app:key="m3_terminal_wallpaper" app:icon="@drawable/ic_m3_wallpaper"
+            app:title="@string/m3_terminal_wallpaper_title"
+            app:summary="@string/m3_terminal_wallpaper_summary_default" />
+
         <SwitchPreferenceCompat
             app:key="terminal_margin_adjustment" app:icon="@drawable/ic_m3_terminal"
             app:summaryOff="@string/termux_terminal_view_terminal_margin_adjustment_off"

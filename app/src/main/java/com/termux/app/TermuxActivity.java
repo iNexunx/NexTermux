@@ -1240,7 +1240,6 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
         if (autoFillEnabled) addContextMenuItem(items, R.drawable.ic_m3_person, getString(R.string.action_autofill_password), true, false, false, () -> mTerminalView.requestAutoFillPassword());
         addContextMenuItem(items, R.drawable.ic_m3_restart, getString(R.string.action_reset_terminal), true, false, false, () -> onResetTerminalSession(currentSession));
         addContextMenuItem(items, R.drawable.ic_m3_power, getResources().getString(R.string.action_kill_process, currentSession.getPid()), currentSession.isRunning(), false, false, () -> showKillSessionDialog(currentSession));
-        addContextMenuItem(items, R.drawable.ic_m3_palette, getString(R.string.action_style_terminal), true, false, false, this::showStylingDialog);
         addContextMenuItem(items, R.drawable.ic_m3_lightbulb, getString(R.string.action_toggle_keep_screen_on), true, true, mPreferences.shouldKeepScreenOn(), this::toggleKeepScreenOn);
         addContextMenuItem(items, R.drawable.ic_m3_help, getString(R.string.action_open_help), true, false, false, () -> ActivityUtils.startActivity(this, new Intent(this, HelpActivity.class)));
         addContextMenuItem(items, R.drawable.ic_m3_settings, getString(R.string.action_open_settings), true, false, false, () -> ActivityUtils.startActivity(this, new Intent(this, SettingsActivity.class)));
@@ -1296,6 +1295,7 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
     public void reloadTerminalStyling() {
         if (mTermuxTerminalSessionActivityClient != null) mTermuxTerminalSessionActivityClient.checkForFontAndColors();
         if (mTermuxTerminalViewClient != null) mTermuxTerminalViewClient.onReloadActivityStyling();
+        com.termux.app.theme.TerminalWallpaperHelper.applyToActivity(this);
         if (mTerminalView != null) mTerminalView.invalidate();
     }
     /** Hook system menu to show context menu instead. */
@@ -1344,25 +1344,6 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
 
             if (mTermuxTerminalSessionActivityClient != null)
                 mTermuxTerminalSessionActivityClient.onResetTerminalSession();
-        }
-    }
-
-    private void showStylingDialog() {
-        Intent stylingIntent = new Intent();
-        stylingIntent.setClassName(TermuxConstants.TERMUX_STYLING_PACKAGE_NAME, TermuxConstants.TERMUX_STYLING_APP.TERMUX_STYLING_ACTIVITY_NAME);
-        try {
-            startActivity(stylingIntent);
-        } catch (ActivityNotFoundException | IllegalArgumentException e) {
-            // The startActivity() call is not documented to throw IllegalArgumentException.
-            // However, crash reporting shows that it sometimes does, so catch it here.
-            View sv = getLayoutInflater().inflate(com.termux.shared.R.layout.dialog_show_message, null, false);
-            ((android.widget.TextView)sv.findViewById(com.termux.shared.R.id.dialog_title)).setText(R.string.action_style_terminal);
-            ((android.widget.TextView)sv.findViewById(com.termux.shared.R.id.dialog_message)).setText(R.string.error_styling_not_installed);
-            androidx.appcompat.app.AlertDialog d = new MaterialAlertDialogBuilder(this).setView(sv)
-                .setPositiveButton(R.string.action_styling_install, (dialog, which) -> ActivityUtils.startActivity(this, new Intent(Intent.ACTION_VIEW, Uri.parse(TermuxConstants.TERMUX_STYLING_FDROID_PACKAGE_URL))))
-                .setNegativeButton(android.R.string.cancel, null).create();
-            try { com.termux.shared.view.M3DialogUtils.applyM3Window(d, true); } catch (Throwable ignored) {}
-            d.show();
         }
     }
     private void toggleKeepScreenOn() {

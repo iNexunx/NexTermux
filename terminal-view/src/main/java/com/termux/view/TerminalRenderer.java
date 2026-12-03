@@ -32,6 +32,7 @@ public final class TerminalRenderer {
     public final int mFontLineSpacingAndAscent;
 
     private final float[] asciiMeasures = new float[127];
+    public float mBackgroundAlpha = 1f;
 
     public TerminalRenderer(int textSize, Typeface typeface) {
         mTextSize = textSize;
@@ -68,7 +69,12 @@ public final class TerminalRenderer {
 
         // Always clear the full canvas with the effective terminal background. Without this, stale
         // pixels remain on resize/reflow/clear (top/bottom gaps, keyboard inset changes, etc.).
-        canvas.drawColor(reverseVideo ? palette[TextStyle.COLOR_INDEX_FOREGROUND] : palette[TextStyle.COLOR_INDEX_BACKGROUND], PorterDuff.Mode.SRC);
+        int bgColor = reverseVideo ? palette[TextStyle.COLOR_INDEX_FOREGROUND] : palette[TextStyle.COLOR_INDEX_BACKGROUND];
+        if (mBackgroundAlpha < 1f) {
+            int a = Math.max(0, Math.min(255, Math.round(255 * mBackgroundAlpha)));
+            bgColor = (bgColor & 0x00FFFFFF) | (a << 24);
+        }
+        canvas.drawColor(bgColor, PorterDuff.Mode.SRC);
 
         float heightOffset = mFontLineSpacingAndAscent;
         for (int row = topRow; row < endRow; row++) {
@@ -200,10 +206,17 @@ public final class TerminalRenderer {
             savedMatrix = true;
         }
 
-        if (backColor != palette[TextStyle.COLOR_INDEX_BACKGROUND]) {
+        int defaultBg = palette[TextStyle.COLOR_INDEX_BACKGROUND];
+        if (backColor != defaultBg) {
             // Only draw non-default background.
             mTextPaint.setColor(backColor);
             canvas.drawRect(left, y - mFontLineSpacingAndAscent + mFontAscent, right, y, mTextPaint);
+        } else if (mBackgroundAlpha < 1f) {
+            if (mBackgroundAlpha > 0f) {
+                int a = Math.max(0, Math.min(255, Math.round(255 * mBackgroundAlpha)));
+                mTextPaint.setColor((defaultBg & 0x00FFFFFF) | (a << 24));
+                canvas.drawRect(left, y - mFontLineSpacingAndAscent + mFontAscent, right, y, mTextPaint);
+            }
         }
 
         if (cursor != 0) {
