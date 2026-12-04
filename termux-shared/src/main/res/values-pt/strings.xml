@@ -82,7 +82,7 @@
     <string name="msg_report_issue">
         Se deseja relatar este problema, copie o texto do menu de opções (os três pontos no canto superior direito) e publique
         um relatório em um dos links a seguir.
-        \n\nSe vai publicar um relatório de falha do app Termux, inclua detalhes sobre o que estava fazendo quando a falha ocorreu
+        \n\nSe vai publicar um relatório de falha do app NexTermux, inclua detalhes sobre o que estava fazendo quando a falha ocorreu
         e como reproduzi-la, se possível.
         \n\nSe vai publicar um relatório no GitHub, faça-o no repositório correspondente ao relatório.
         Relatórios abertos ou e-mails enviados com **capturas parciais** em vez do texto copiado ou de um arquivo deste relatório

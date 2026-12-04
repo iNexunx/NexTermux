@@ -71,9 +71,9 @@
     <string name="error_sending_sigkill_to_process">Envoi de SIGKILL au processus à la demande de l’utilisateur ou parce qu’Android ferme le service d’exécution</string>
     <string name="error_executable_unset">L’exécutable \"%1$s\" n’a pas été défini pour la commande shell</string>
     <string name="error_execution_cancelled">L’exécution a été annulée car le service d’exécution est en cours d’arrêt</string>
-    <string name="error_failed_to_execute_termux_session_command">Impossible d’exécuter la commande de session Termux \"%1$s\"</string>
+    <string name="error_failed_to_execute_termux_session_command">Impossible d’exécuter la commande de session NexTermux \"%1$s\"</string>
     <string name="error_failed_to_execute_app_shell_command">Impossible d’exécuter la commande shell de l’application \"%1$s\"</string>
-    <string name="error_exception_received_while_executing_termux_session_command">Une exception a été reçue lors de l’exécution de la commande de session Termux \"%1$s\".\nException : %2$s</string>
+    <string name="error_exception_received_while_executing_termux_session_command">Une exception a été reçue lors de l’exécution de la commande de session NexTermux \"%1$s\".\nException : %2$s</string>
     <string name="error_exception_received_while_executing_app_shell_command">Une exception a été reçue lors de l’exécution de la commande shell de l’application \"%1$s\".\nException : %2$s</string>
 
 
@@ -82,14 +82,14 @@
     <string name="msg_report_issue">
         Si vous souhaitez signaler ce problème, copiez son texte depuis le menu d’options (les trois points en haut à droite) et publiez
         un rapport sur l’un des liens suivants.
-        \n\nSi vous publiez un rapport de plantage de l’application Termux, incluez des détails sur ce que vous faisiez lorsque le plantage s’est produit
+        \n\nSi vous publiez un rapport de plantage de l’application NexTermux, incluez des détails sur ce que vous faisiez lorsque le plantage s’est produit
         et comment le reproduire, si possible.
         \n\nSi vous publiez un rapport sur GitHub, faites-le dans le dépôt correspondant au rapport.
         Les rapports ouverts ou les courriels envoyés avec des **captures partielles** au lieu du texte copié ou d’un fichier de ce rapport
         **seront probablement fermés ou supprimés automatiquement**. Vous pouvez éventuellement supprimer toute information spécifique à l’appareil
         que vous considérez comme privée, que vous ne souhaitez pas partager ou qui n’est pas pertinente pour le problème.
         \n\nNous ne prenons pas en charge les outils ou scripts liés au piratage. Toute question à leur sujet par courriel,
-        sur GitHub ou sur d’autres forums officiels de la communauté Termux **sera probablement fermée ou supprimée automatiquement** et peut
+        sur GitHub ou sur d’autres forums officiels de la communauté NexTermux **sera probablement fermée ou supprimée automatiquement** et peut
         entraîner une suspension **temporaire ou permanente**. Consultez %1$s/wiki/Hacking pour plus de détails.</string>
 
     <string name="msg_termux_app_required_by_app">&TERMUX_APP_NAME; est requis par l’application %1$s pour exécuter des commandes Termux.</string>

@@ -2,13 +2,13 @@
 
 <!DOCTYPE resources [
     <!ENTITY TERMUX_PACKAGE_NAME "com.termux">
-    <!ENTITY TERMUX_APP_NAME "Termux">
-    <!ENTITY TERMUX_API_APP_NAME "Termux:API">
-    <!ENTITY TERMUX_BOOT_APP_NAME "Termux:Boot">
-    <!ENTITY TERMUX_FLOAT_APP_NAME "Termux:Float">
-    <!ENTITY TERMUX_STYLING_APP_NAME "Termux:Styling">
-    <!ENTITY TERMUX_TASKER_APP_NAME "Termux:Tasker">
-    <!ENTITY TERMUX_WIDGET_APP_NAME "Termux:Widget">
+    <!ENTITY TERMUX_APP_NAME "NexTermux">
+    <!ENTITY TERMUX_API_APP_NAME "NexTermux:API">
+    <!ENTITY TERMUX_BOOT_APP_NAME "NexTermux:Boot">
+    <!ENTITY TERMUX_FLOAT_APP_NAME "NexTermux:Float">
+    <!ENTITY TERMUX_STYLING_APP_NAME "NexTermux:Styling">
+    <!ENTITY TERMUX_TASKER_APP_NAME "NexTermux:Tasker">
+    <!ENTITY TERMUX_WIDGET_APP_NAME "NexTermux:Widget">
     <!ENTITY TERMUX_PREFIX_DIR_PATH "/data/data/com.termux/files/usr">
     ]>
 
@@ -82,7 +82,7 @@
     <string name="msg_report_issue">
         Si deseas informar de este problema, copia su texto desde el menú de opciones (los tres puntos en la esquina superior derecha) y publica
         un informe en uno de los siguientes enlaces.
-        \n\nSi vas a publicar un informe de fallo de la app Termux, incluye detalles sobre qué estabas haciendo cuando se produjo el fallo
+        \n\nSi vas a publicar un informe de fallo de la app NexTermux, incluye detalles sobre qué estabas haciendo cuando se produjo el fallo
         y cómo reproducirlo, si es posible.
         \n\nSi vas a publicar un informe en GitHub, hazlo en el repositorio al que corresponda el informe.
         Los informes abiertos o los correos enviados con **capturas parciales** en lugar del texto copiado o de un archivo de este informe

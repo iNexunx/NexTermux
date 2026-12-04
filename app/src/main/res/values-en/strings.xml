@@ -1,36 +1,36 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="application_name">NexTermux</string>
-    <string name="shared_user_label">Termux user</string>
-    <string name="permission_run_command_label">Run commands in Termux environment</string>
-    <string name="permission_run_command_description">execute arbitrary commands within Termux
+    <string name="shared_user_label">NexTermux user</string>
+    <string name="permission_run_command_label">Run commands in NexTermux environment</string>
+    <string name="permission_run_command_description">execute arbitrary commands within NexTermux
         environment and access files</string>
     <string name="bootstrap_installer_body">Installing bootstrap packages…</string>
-    <string name="bootstrap_error_title">Termux Bootstrap Error</string>
-    <string name="bootstrap_error_body">Termux was unable to install the bootstrap packages.</string>
+    <string name="bootstrap_error_title">NexTermux Bootstrap Error</string>
+    <string name="bootstrap_error_body">NexTermux was unable to install the bootstrap packages.</string>
     <string name="bootstrap_error_abort">Abort</string>
     <string name="bootstrap_error_try_again">Try again</string>
     <string name="bootstrap_error_apk_bootstrap_variant_min_sdk_incompatible">The APK bootstrap variant %1$s
-        of currently installed Termux app is not compatible with the Android version %2$s
+        of currently installed NexTermux app is not compatible with the Android version %2$s
         (sdk `%3$d`) of the device and it requires minimum Android version %4$s (sdk `%5$d`).
         
 
-Uninstall the Termux app and reinstall the correct APK build variant.</string>
+Uninstall the NexTermux app and reinstall the correct APK build variant.</string>
     <string name="bootstrap_error_apk_bootstrap_variant_max_sdk_incompatible">The APK bootstrap variant %1$s
-        of currently installed Termux app is not compatible with the Android version %2$s
+        of currently installed NexTermux app is not compatible with the Android version %2$s
         (sdk `%3$d`) of the device and it requires maximum Android version %4$s (sdk `%5$d`).
         
 
-Uninstall the Termux app and reinstall the correct APK build variant.</string>
-    <string name="bootstrap_error_not_primary_user_message">Termux can only be run as the primary user.
+Uninstall the NexTermux app and reinstall the correct APK build variant.</string>
+    <string name="bootstrap_error_not_primary_user_message">NexTermux can only be run as the primary user.
         
-Bootstrap binaries compiled for Termux have hardcoded $PREFIX path and cannot be installed
+Bootstrap binaries compiled for NexTermux have hardcoded $PREFIX path and cannot be installed
         under any path other than:
 %1$s.</string>
-    <string name="bootstrap_error_installed_on_portable_sd">Termux cannot be installed on
+    <string name="bootstrap_error_installed_on_portable_sd">NexTermux cannot be installed on
         portable/external/removable sd card on your device.
         
-Bootstrap binaries compiled for Termux have hardcoded $PREFIX path and cannot be installed
+Bootstrap binaries compiled for NexTermux have hardcoded $PREFIX path and cannot be installed
         under any path other than:
 %1$s.</string>
     <string name="action_new_session_multiline">New
@@ -69,14 +69,14 @@ Session</string>
     <string name="action_report_issue">Report Issue</string>
     <string name="msg_generating_report">Generating Report</string>
     <string name="msg_add_termux_debug_info">Add termux debug info to report?</string>
-    <string name="error_styling_not_installed">The Termux:Styling Plugin App is not installed.</string>
+    <string name="error_styling_not_installed">The NexTermux:Styling Plugin App is not installed.</string>
     <string name="action_styling_install">Install</string>
     <string name="notification_action_exit">Exit</string>
     <string name="notification_action_wake_lock">Acquire wakelock</string>
     <string name="notification_action_wake_unlock">Release wakelock</string>
-    <string name="error_display_over_other_apps_permission_not_granted_to_start_terminal">Termux requires
+    <string name="error_display_over_other_apps_permission_not_granted_to_start_terminal">NexTermux requires
         \"Display over other apps\" permission to start terminal sessions from background on Android &gt;= 10.
-        Grants it from Settings -&gt; Apps -&gt; Termux -&gt; Advanced</string>
+        Grants it from Settings -&gt; Apps -&gt; NexTermux -&gt; Advanced</string>
     <string name="error_termux_service_invalid_execution_command_runner">Invalid execution command runner to TermuxService: `%1$s`</string>
     <string name="error_termux_service_unsupported_execution_command_runner">Unsupported execution command runner to TermuxService: `%1$s`</string>
     <string name="error_termux_service_unsupported_execution_command_shell_create_mode">Unsupported execution command shell create mode to TermuxService: `%1$s`</string>
@@ -90,9 +90,9 @@ Session</string>
     <string name="action_file_received_open_directory">Open directory</string>
     <string name="error_termux_service_start_failed_general">Failed to start TermuxService. Check logcat for exception message.</string>
     <string name="error_termux_service_start_failed_bg">Failed to start TermuxService while app is in background due to android bg restrictions.</string>
-    <string name="title_activity_termux_settings">Termux Settings</string>
-    <string name="termux_preferences_title">Termux</string>
-    <string name="termux_preferences_summary">Preferences for Termux app</string>
+    <string name="title_activity_termux_settings">NexTermux Settings</string>
+    <string name="termux_preferences_title">NexTermux</string>
+    <string name="termux_preferences_summary">Preferences for NexTermux app</string>
     <string name="termux_debugging_preferences_title">Debugging</string>
     <string name="termux_debugging_preferences_summary">Preferences for debugging</string>
     <string name="termux_logging_header">Logging</string>
@@ -127,14 +127,14 @@ Session</string>
                     It should be enabled to try to fix the issue where soft keyboard covers part of extra keys/terminal view.
                     If it causes screen flickering on your devices, then disable it. (Default)</string>
 
-    <string name="termux_api_preferences_title">Termux:API</string>
-    <string name="termux_api_preferences_summary">Preferences for Termux:API app</string>
-    <string name="termux_float_preferences_title">Termux:Float</string>
-    <string name="termux_float_preferences_summary">Preferences for Termux:Float app</string>
-    <string name="termux_tasker_preferences_title">Termux:Tasker</string>
-    <string name="termux_tasker_preferences_summary">Preferences for Termux:Tasker app</string>
-    <string name="termux_widget_preferences_title">Termux:Widget</string>
-    <string name="termux_widget_preferences_summary">Preferences for Termux:Widget app</string>
+    <string name="termux_api_preferences_title">NexTermux:API</string>
+    <string name="termux_api_preferences_summary">Preferences for NexTermux:API app</string>
+    <string name="termux_float_preferences_title">NexTermux:Float</string>
+    <string name="termux_float_preferences_summary">Preferences for NexTermux:Float app</string>
+    <string name="termux_tasker_preferences_title">NexTermux:Tasker</string>
+    <string name="termux_tasker_preferences_summary">Preferences for NexTermux:Tasker app</string>
+    <string name="termux_widget_preferences_title">NexTermux:Widget</string>
+    <string name="termux_widget_preferences_summary">Preferences for NexTermux:Widget app</string>
     <string name="about_preference_title">About</string>
     <string name="donate_preference_title">Donate</string>
     <string name="action_kill_process_confirm">Close session</string>

@@ -3,12 +3,12 @@
 <!DOCTYPE resources [
     <!ENTITY TERMUX_PACKAGE_NAME "com.termux">
     <!ENTITY TERMUX_APP_NAME "NexTermux">
-    <!ENTITY TERMUX_API_APP_NAME "Termux:API">
-    <!ENTITY TERMUX_BOOT_APP_NAME "Termux:Boot">
-    <!ENTITY TERMUX_FLOAT_APP_NAME "Termux:Float">
-    <!ENTITY TERMUX_STYLING_APP_NAME "Termux:Styling">
-    <!ENTITY TERMUX_TASKER_APP_NAME "Termux:Tasker">
-    <!ENTITY TERMUX_WIDGET_APP_NAME "Termux:Widget">
+    <!ENTITY TERMUX_API_APP_NAME "NexTermux:API">
+    <!ENTITY TERMUX_BOOT_APP_NAME "NexTermux:Boot">
+    <!ENTITY TERMUX_FLOAT_APP_NAME "NexTermux:Float">
+    <!ENTITY TERMUX_STYLING_APP_NAME "NexTermux:Styling">
+    <!ENTITY TERMUX_TASKER_APP_NAME "NexTermux:Tasker">
+    <!ENTITY TERMUX_WIDGET_APP_NAME "NexTermux:Widget">
     ]>
 
 <resources>

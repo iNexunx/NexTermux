@@ -82,7 +82,7 @@
     <string name="msg_report_issue">
         Bu sorunu bildirmek istiyorsanız metnini seçenekler menüsünden (sağ üst köşedeki üç nokta) kopyalayın ve
         aşağıdaki bağlantılardan birine bir rapor gönderin.
-        \n\nBir Termux uygulaması çökme raporu gönderecekseniz, çökme sırasında ne yaptığınıza dair ayrıntıları
+        \n\nBir NexTermux uygulaması çökme raporu gönderecekseniz, çökme sırasında ne yaptığınıza dair ayrıntıları
         ve mümkünse nasıl yeniden üretileceğini ekleyin.
         \n\nGitHub üzerinde bir rapor gönderecekseniz, raporun ait olduğu depoya gönderin.
         Kopyalanan metin veya bu raporun bir dosyası yerine **kısmi ekran görüntüleri** içeren açık raporlar ya da gönderilen e-postalar

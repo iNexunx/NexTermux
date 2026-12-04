@@ -82,7 +82,7 @@
     <string name="msg_report_issue">
         Jika ingin melaporkan masalah ini, salin teksnya dari menu opsi (titik tiga di sudut kanan atas) dan posting
         laporan di salah satu tautan berikut.
-        \n\nJika ingin memposting laporan kerusakan aplikasi Termux, sertakan detail tentang apa yang sedang kamu lakukan saat kerusakan terjadi
+        \n\nJika ingin memposting laporan kerusakan aplikasi NexTermux, sertakan detail tentang apa yang sedang kamu lakukan saat kerusakan terjadi
         dan cara mereproduksinya, jika memungkinkan.
         \n\nJika ingin memposting laporan di GitHub, posting di repositori yang sesuai dengan laporan tersebut.
         Laporan yang dibuka atau email yang dikirim dengan **cuplikan sebagian** bukan teks yang disalin atau berkas laporan ini

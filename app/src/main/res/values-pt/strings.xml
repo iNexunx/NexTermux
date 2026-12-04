@@ -1,29 +1,29 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="application_name">NexTermux</string>
-    <string name="shared_user_label">Usuário de Termux</string>
-    <string name="permission_run_command_label">Executar comandos no ambiente do Termux</string>
-    <string name="permission_run_command_description">executar comandos arbitrários dentro do ambiente do Termux
+    <string name="shared_user_label">Usuário de NexTermux</string>
+    <string name="permission_run_command_label">Executar comandos no ambiente do NexTermux</string>
+    <string name="permission_run_command_description">executar comandos arbitrários dentro do ambiente do NexTermux
         e acessar arquivos</string>
     <string name="bootstrap_installer_body">Instalando os pacotes de bootstrap…</string>
-    <string name="bootstrap_error_title">Erro de bootstrap do Termux</string>
-    <string name="bootstrap_error_body">O Termux não pôde instalar os pacotes de bootstrap.</string>
+    <string name="bootstrap_error_title">Erro de bootstrap do NexTermux</string>
+    <string name="bootstrap_error_body">O NexTermux não pôde instalar os pacotes de bootstrap.</string>
     <string name="bootstrap_error_abort">Abortar</string>
     <string name="bootstrap_error_try_again">Tentar novamente</string>
     <string name="bootstrap_error_apk_bootstrap_variant_min_sdk_incompatible">A variante de bootstrap do APK %1$s
-        do app Termux atualmente instalado não é compatível com a versão do Android %2$s
+        do app NexTermux atualmente instalado não é compatível com a versão do Android %2$s
         (sdk `%3$d`) do dispositivo e requer uma versão mínima do Android %4$s (sdk `%5$d`).
-        \n\nDesinstale o app Termux e reinstale a variante de compilação correta do APK.</string>
+        \n\nDesinstale o app NexTermux e reinstale a variante de compilação correta do APK.</string>
     <string name="bootstrap_error_apk_bootstrap_variant_max_sdk_incompatible">A variante de bootstrap do APK %1$s
-        do app Termux atualmente instalado não é compatível com a versão do Android %2$s
+        do app NexTermux atualmente instalado não é compatível com a versão do Android %2$s
         (sdk `%3$d`) do dispositivo e requer uma versão máxima do Android %4$s (sdk `%5$d`).
-        \n\nDesinstale o app Termux e reinstale a variante de compilação correta do APK.</string>
-    <string name="bootstrap_error_not_primary_user_message">O Termux só pode ser executado como usuário principal.
-        \nOs binários de bootstrap compilados para o Termux têm o caminho $PREFIX codificado e não podem ser instalados
+        \n\nDesinstale o app NexTermux e reinstale a variante de compilação correta do APK.</string>
+    <string name="bootstrap_error_not_primary_user_message">O NexTermux só pode ser executado como usuário principal.
+        \nOs binários de bootstrap compilados para o NexTermux têm o caminho $PREFIX codificado e não podem ser instalados
         em nenhum outro caminho que não seja:\n%1$s.</string>
-    <string name="bootstrap_error_installed_on_portable_sd">O Termux não pode ser instalado em um cartão SD
+    <string name="bootstrap_error_installed_on_portable_sd">O NexTermux não pode ser instalado em um cartão SD
         portátil/externo/removível do seu dispositivo.
-        \nOs binários de bootstrap compilados para o Termux têm o caminho $PREFIX codificado e não podem ser instalados
+        \nOs binários de bootstrap compilados para o NexTermux têm o caminho $PREFIX codificado e não podem ser instalados
         em nenhum outro caminho que não seja:\n%1$s.</string>
     <string name="action_new_session_multiline">Nova
 Sessão</string>
@@ -62,14 +62,14 @@ Sessão</string>
     <string name="action_report_issue">Relatar um problema</string>
     <string name="msg_generating_report">Gerando relatório</string>
     <string name="msg_add_termux_debug_info">Adicionar informações de depuração do termux ao relatório?</string>
-    <string name="error_styling_not_installed">O app complementar Termux:Styling não está instalado.</string>
+    <string name="error_styling_not_installed">O app complementar NexTermux:Styling não está instalado.</string>
     <string name="action_styling_install">Instalar</string>
     <string name="notification_action_exit">Sair</string>
     <string name="notification_action_wake_lock">Adquirir wakelock</string>
     <string name="notification_action_wake_unlock">Liberar wakelock</string>
-    <string name="error_display_over_other_apps_permission_not_granted_to_start_terminal">O Termux requer
+    <string name="error_display_over_other_apps_permission_not_granted_to_start_terminal">O NexTermux requer
         a permissão \"Exibir sobre outros apps\" para iniciar sessões de terminal em segundo plano no Android &gt;= 10.
-        Conceda-a em Configurações -&gt; Apps -&gt; Termux -&gt; Avançado</string>
+        Conceda-a em Configurações -&gt; Apps -&gt; NexTermux -&gt; Avançado</string>
     <string name="error_termux_service_invalid_execution_command_runner">Executor de comandos de execução inválido para TermuxService: `%1$s`</string>
     <string name="error_termux_service_unsupported_execution_command_runner">Executor de comandos de execução não compatível com TermuxService: `%1$s`</string>
     <string name="error_termux_service_unsupported_execution_command_shell_create_mode">Modo de criação de shell de comandos de execução não compatível com TermuxService: `%1$s`</string>
@@ -83,9 +83,9 @@ Sessão</string>
     <string name="action_file_received_open_directory">Abrir diretório</string>
     <string name="error_termux_service_start_failed_general">Falha ao iniciar o TermuxService. Verifique o logcat para ver a mensagem de exceção.</string>
     <string name="error_termux_service_start_failed_bg">Falha ao iniciar o TermuxService enquanto o app estava em segundo plano devido às restrições de segundo plano do Android.</string>
-    <string name="title_activity_termux_settings">Configurações do Termux</string>
-    <string name="termux_preferences_title">Termux</string>
-    <string name="termux_preferences_summary">Preferências do app Termux</string>
+    <string name="title_activity_termux_settings">Configurações do NexTermux</string>
+    <string name="termux_preferences_title">NexTermux</string>
+    <string name="termux_preferences_summary">Preferências do app NexTermux</string>
     <string name="termux_debugging_preferences_title">Depuração</string>
     <string name="termux_debugging_preferences_summary">Preferências de depuração</string>
     <string name="termux_logging_header">Registro</string>
@@ -120,14 +120,14 @@ Sessão</string>
                     Deve ser ativado para tentar corrigir o problema em que o teclado virtual cobre parte das teclas adicionais ou da visualização do terminal.
                     Se causar tremores na tela dos seus dispositivos, desative-o. (Padrão)</string>
 
-    <string name="termux_api_preferences_title">Termux:API</string>
-    <string name="termux_api_preferences_summary">Preferências do app Termux:API</string>
-    <string name="termux_float_preferences_title">Termux:Float</string>
-    <string name="termux_float_preferences_summary">Preferências do app Termux:Float</string>
-    <string name="termux_tasker_preferences_title">Termux:Tasker</string>
-    <string name="termux_tasker_preferences_summary">Preferências do app Termux:Tasker</string>
-    <string name="termux_widget_preferences_title">Termux:Widget</string>
-    <string name="termux_widget_preferences_summary">Preferências do app Termux:Widget</string>
+    <string name="termux_api_preferences_title">NexTermux:API</string>
+    <string name="termux_api_preferences_summary">Preferências do app NexTermux:API</string>
+    <string name="termux_float_preferences_title">NexTermux:Float</string>
+    <string name="termux_float_preferences_summary">Preferências do app NexTermux:Float</string>
+    <string name="termux_tasker_preferences_title">NexTermux:Tasker</string>
+    <string name="termux_tasker_preferences_summary">Preferências do app NexTermux:Tasker</string>
+    <string name="termux_widget_preferences_title">NexTermux:Widget</string>
+    <string name="termux_widget_preferences_summary">Preferências do app NexTermux:Widget</string>
     <string name="about_preference_title">Sobre</string>
     <string name="donate_preference_title">Doar</string>
 </resources>

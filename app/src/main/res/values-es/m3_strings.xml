@@ -103,7 +103,7 @@
     <string name="m3_terminal_color_scheme_summary">Se aplica inmediatamente a la terminal</string>
     <string-array name="m3_terminal_font_entries"><item>Monoespaciada</item><item>Sans Serif</item><item>Serif</item><item>Fira Code (app)</item><item>JetBrains Mono (app)</item><item>Casual</item><item>Cursiva</item><item>Monoespaciada negrita</item><item>Versalitas</item></string-array>
     <string-array name="m3_terminal_font_values" translatable="false"><item>monospace</item><item>sans-serif</item><item>serif</item><item>firacode</item><item>jetbrains</item><item>casual</item><item>cursive</item><item>monospace-bold</item><item>small-caps</item></string-array>
-    <string-array name="m3_terminal_color_scheme_entries"><item>Termux (predeterminado)</item><item>Negro</item><item>Solarized oscuro</item><item>Solarized claro</item><item>Drácula</item><item>Nord</item><item>Gruvbox oscuro</item><item>Gruvbox claro</item><item>Monokai</item><item>One Dark</item><item>Tokyo Night</item><item>Catppuccin</item></string-array>
+    <string-array name="m3_terminal_color_scheme_entries"><item>NexTermux (predeterminado)</item><item>Negro</item><item>Solarized oscuro</item><item>Solarized claro</item><item>Drácula</item><item>Nord</item><item>Gruvbox oscuro</item><item>Gruvbox claro</item><item>Monokai</item><item>One Dark</item><item>Tokyo Night</item><item>Catppuccin</item></string-array>
     <string-array name="m3_terminal_color_scheme_values" translatable="false"><item>termux</item><item>black</item><item>solarized_dark</item><item>solarized_light</item><item>dracula</item><item>nord</item><item>gruvbox_dark</item><item>gruvbox_light</item><item>monokai</item><item>one_dark</item><item>tokyo_night</item><item>catppuccin</item></string-array>
 
     <string name="m3_packages_title">Gestor de paquetes de NexTermux</string>
@@ -111,12 +111,12 @@
     <string name="m3_packages_refresh">Actualizar</string>
     <string name="m3_packages_open_repo">Repositorio</string>
     <string name="m3_packages_loading">Cargando paquetes...</string>
-    <string name="m3_packages_installed_count">Paquetes instalados: %d</string>
+    <string name="m3_packages_installed_count">Paquetes instalados: %1$d</string>
     <string name="m3_packages_none">No se encontraron paquetes</string>
     <string name="m3_packages_no_match">No hay coincidencias.</string>
     <string name="m3_session_running">En ejecución</string>
     <string name="m3_session_switch">Cambiar a sesión</string>
-<string name="m3_packages_tab_installed">Instalados</string><string name="m3_packages_tab_available">Disponibles</string><string name="m3_packages_count">%1$d de %2$d paquetes</string><string name="m3_packages_installed">Instalado</string><string name="m3_packages_installed_repo">Instalado · Repo Termux</string><string name="m3_packages_repo">Repo Termux</string><string name="m3_packages_version">Versión: %1$s</string><string name="m3_packages_repo_info">Repositorio: Repositorio de paquetes de Termux
+<string name="m3_packages_tab_installed">Instalados</string><string name="m3_packages_tab_available">Disponibles</string><string name="m3_packages_count">%1$d de %2$d paquetes</string><string name="m3_packages_installed">Instalado</string><string name="m3_packages_installed_repo">Instalado · Repo NexTermux</string><string name="m3_packages_repo">Repo NexTermux</string><string name="m3_packages_version">Versión: %1$s</string><string name="m3_packages_repo_info">Repositorio: Repositorio de paquetes de NexTermux
 pkg.termux.dev</string><string name="m3_packages_cmd_install">Comando: pkg install -y %1$s</string><string name="m3_packages_cmd_uninstall">Comando: pkg uninstall -y %1$s</string><string name="m3_packages_install">Instalar</string><string name="m3_packages_reinstall">Reinstalar</string><string name="m3_packages_uninstall">Desinstalar</string><string name="m3_packages_tab_projects">Proyectos</string><string name="m3_packages_project_install">Instalar proyecto</string><string name="m3_packages_project_warning">Proyecto de terceros: instala código desde GitHub. Revisa el repositorio antes de continuar.</string><string name="m3_packages_project_repo">Repositorio: %1$s</string><string name="m3_packages_project_cmd">Comando: %1$s</string><string name="m3_packages_project_count">%1$d de %2$d proyectos</string><string name="m3_packages_install_failed">Instalación fallida: %1$s. La sesión se conservó.</string>    <string name="m3_terminal_wallpaper_title">Fondo de pantalla de terminal</string>
     <string name="m3_terminal_wallpaper_summary_default">Usar fondo predeterminado de consola</string>
     <string name="m3_terminal_wallpaper_summary_set">Fondo personalizado activo</string>

@@ -82,7 +82,7 @@
     <string name="msg_report_issue">
         Se vuoi segnalare questo problema, copia il testo dal menu delle opzioni (i tre punti in alto a destra) e pubblica
         una segnalazione su uno dei seguenti link.
-        \n\nSe pubblichi una segnalazione di arresto anomalo dell\'app Termux, includi dettagli su cosa stavi facendo quando si è verificato l\'arresto anomalo
+        \n\nSe pubblichi una segnalazione di arresto anomalo dell\'app NexTermux, includi dettagli su cosa stavi facendo quando si è verificato l\'arresto anomalo
         e su come riprodurlo, se possibile.
         \n\nSe pubblichi una segnalazione su GitHub, fallo nel repository corretto per la segnalazione.
         Le segnalazioni aperte o le email inviate con **catture parziali** invece del testo copiato o di un file di questa segnalazione

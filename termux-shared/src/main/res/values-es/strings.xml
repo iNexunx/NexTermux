@@ -40,7 +40,7 @@
     <string name="msg_report_issue">
         Si deseas informar de este problema, copia su texto desde el menú de opciones (los tres puntos en la esquina superior derecha) y publica
         un informe en uno de los siguientes enlaces.
-        \n\nSi vas a publicar un informe de fallo de la app Termux, incluye detalles sobre qué estabas haciendo cuando se produjo el fallo
+        \n\nSi vas a publicar un informe de fallo de la app NexTermux, incluye detalles sobre qué estabas haciendo cuando se produjo el fallo
         y cómo reproducirlo, si es posible.
         \n\nSi vas a publicar un informe en GitHub, hazlo en el repositorio al que corresponda el informe.
         Los informes abiertos o los correos enviados con **capturas parciales** en lugar del texto copiado o de un archivo de este informe
@@ -49,12 +49,12 @@
         \n\nNo ofrecemos soporte para herramientas o scripts relacionados con hacking. Cualquier pregunta sobre ellos por correo electrónico,
         en GitHub u otros foros oficiales de la comunidad de termux **probablemente se cerrará o eliminará automáticamente** y puede
         dar lugar incluso a una suspensión **temporal o permanente**. Consulta %1$s/wiki/Hacking para obtener más detalles.</string>
-    <string name="msg_termux_app_required_by_app">Termux es requerido por la app %1$s para ejecutar comandos de termux.</string>
-    <string name="error_termux_app_package_context_not_accessible">La app Termux (contexto del paquete) no está accesible.</string>
+    <string name="msg_termux_app_required_by_app">NexTermux es requerido por la app %1$s para ejecutar comandos de termux.</string>
+    <string name="error_termux_app_package_context_not_accessible">La app NexTermux (contexto del paquete) no está accesible.</string>
     <string name="error_termux_prefix_dir_path_not_accessible">La app %1$s no puede acceder al directorio $PREFIX de la app Termux.
-        Esto puede deberse a que no has instalado o configurado la app Termux, o a que la app Termux y la app %1$s
+        Esto puede deberse a que no has instalado o configurado la app NexTermux, o a que la app NexTermux y la app %1$s
         tienen firmas APK diferentes porque instalaste ambas apps desde fuentes distintas.
-        También puede deberse a que el directorio $PREFIX de Termux \"/data/data/com.termux/files/usr\" no existe o no tiene permisos
+        También puede deberse a que el directorio $PREFIX de NexTermux \"/data/data/com.termux/files/usr\" no existe o no tiene permisos
         de lectura, escritura y ejecución.</string>
     <string name="action_yes">Sí</string>
     <string name="action_no">No</string>

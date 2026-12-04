@@ -1,27 +1,27 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="application_name">NexTermux</string>
-    <string name="shared_user_label">Termux kullanıcısı</string>
-    <string name="permission_run_command_label">Termux ortamında komut çalıştır</string>
-    <string name="permission_run_command_description">Termux ortamında rastgele komutlar çalıştır
+    <string name="shared_user_label">NexTermux kullanıcısı</string>
+    <string name="permission_run_command_label">NexTermux ortamında komut çalıştır</string>
+    <string name="permission_run_command_description">NexTermux ortamında rastgele komutlar çalıştır
         ve dosyalara eriş</string>
     <string name="bootstrap_installer_body">Önyükleme paketleri kuruluyor…</string>
-    <string name="bootstrap_error_title">Termux Önyükleme Hatası</string>
-    <string name="bootstrap_error_body">Termux önyükleme paketlerini kuramadı.</string>
+    <string name="bootstrap_error_title">NexTermux Önyükleme Hatası</string>
+    <string name="bootstrap_error_body">NexTermux önyükleme paketlerini kuramadı.</string>
     <string name="bootstrap_error_abort">İptal</string>
     <string name="bootstrap_error_try_again">Tekrar dene</string>
     <string name="bootstrap_error_apk_bootstrap_variant_min_sdk_incompatible">%1$s APK önyükleme varyantı,
-        şu anda kurulu olan Termux uygulaması cihazın Android %2$s sürümüyle
+        şu anda kurulu olan NexTermux uygulaması cihazın Android %2$s sürümüyle
         (SDK `%3$d`) uyumlu değil ve en az Android %4$s (SDK `%5$d`) sürümü gerekiyor.
         \n\nTermux uygulamasını kaldırın ve doğru APK derleme varyantını yeniden kurun.</string>
     <string name="bootstrap_error_apk_bootstrap_variant_max_sdk_incompatible">%1$s APK önyükleme varyantı,
-        şu anda kurulu olan Termux uygulaması cihazın Android %2$s sürümüyle
+        şu anda kurulu olan NexTermux uygulaması cihazın Android %2$s sürümüyle
         (SDK `%3$d`) uyumlu değil ve en fazla Android %4$s (SDK `%5$d`) sürümü gerekiyor.
         \n\nTermux uygulamasını kaldırın ve doğru APK derleme varyantını yeniden kurun.</string>
-    <string name="bootstrap_error_not_primary_user_message">Termux yalnızca birincil kullanıcı olarak çalıştırılabilir.
+    <string name="bootstrap_error_not_primary_user_message">NexTermux yalnızca birincil kullanıcı olarak çalıştırılabilir.
         \nTermux için derlenen önyükleme ikililerinde $PREFIX yolu sabit kodlanmıştır ve şu yoldan başka bir yere
         kurulamaz:\n%1$s.</string>
-    <string name="bootstrap_error_installed_on_portable_sd">Termux, cihazınızdaki taşınabilir/harici/çıkarılabilir
+    <string name="bootstrap_error_installed_on_portable_sd">NexTermux, cihazınızdaki taşınabilir/harici/çıkarılabilir
         SD karta kurulamaz.
         \nTermux için derlenen önyükleme ikililerinde $PREFIX yolu sabit kodlanmıştır ve şu yoldan başka bir yere
         kurulamaz:\n%1$s.</string>
@@ -62,14 +62,14 @@ Oturum</string>
     <string name="action_report_issue">Sorun bildir</string>
     <string name="msg_generating_report">Rapor oluşturuluyor</string>
     <string name="msg_add_termux_debug_info">Rapora termux hata ayıklama bilgileri eklensin mi?</string>
-    <string name="error_styling_not_installed">Termux:Styling eklenti uygulaması kurulu değil.</string>
+    <string name="error_styling_not_installed">NexTermux:Styling eklenti uygulaması kurulu değil.</string>
     <string name="action_styling_install">Kur</string>
     <string name="notification_action_exit">Çıkış</string>
     <string name="notification_action_wake_lock">Wakelock al</string>
     <string name="notification_action_wake_unlock">Wakelock bırak</string>
-    <string name="error_display_over_other_apps_permission_not_granted_to_start_terminal">Termux, Android 10 ve üzeri
+    <string name="error_display_over_other_apps_permission_not_granted_to_start_terminal">NexTermux, Android 10 ve üzeri
         sürümlerde arka plandan terminal oturumu başlatmak için \"Diğer uygulamaların üzerinde göster\" iznini gerektirir.
-        Ayarlar -&gt; Uygulamalar -&gt; Termux -&gt; Gelişmiş bölümünden bu izni verin.</string>
+        Ayarlar -&gt; Uygulamalar -&gt; NexTermux -&gt; Gelişmiş bölümünden bu izni verin.</string>
     <string name="error_termux_service_invalid_execution_command_runner">TermuxService için geçersiz komut yürütücü: `%1$s`</string>
     <string name="error_termux_service_unsupported_execution_command_runner">TermuxService için desteklenmeyen komut yürütücü: `%1$s`</string>
     <string name="error_termux_service_unsupported_execution_command_shell_create_mode">TermuxService için desteklenmeyen komut kabuğu oluşturma modu: `%1$s`</string>
@@ -83,9 +83,9 @@ Oturum</string>
     <string name="action_file_received_open_directory">Dizini aç</string>
     <string name="error_termux_service_start_failed_general">TermuxService başlatılamadı. Özel durum iletisi için logcat\'i kontrol edin.</string>
     <string name="error_termux_service_start_failed_bg">Android\'in arka plan kısıtlamaları nedeniyle uygulama arka plandayken TermuxService başlatılamadı.</string>
-    <string name="title_activity_termux_settings">Termux Ayarları</string>
-    <string name="termux_preferences_title">Termux</string>
-    <string name="termux_preferences_summary">Termux uygulama tercihleri</string>
+    <string name="title_activity_termux_settings">NexTermux Ayarları</string>
+    <string name="termux_preferences_title">NexTermux</string>
+    <string name="termux_preferences_summary">NexTermux uygulama tercihleri</string>
     <string name="termux_debugging_preferences_title">Hata ayıklama</string>
     <string name="termux_debugging_preferences_summary">Hata ayıklama tercihleri</string>
     <string name="termux_logging_header">Günlük kaydı</string>
@@ -120,14 +120,14 @@ Oturum</string>
                     Yazılım klavyesinin ek tuşların veya terminal görünümünün bir kısmını kapatması sorununu düzeltmeyi denemek için bu ayar etkinleştirilmelidir.
                     Cihazlarınızda ekran titremesine neden oluyorsa devre dışı bırakın. (Varsayılan)</string>
 
-    <string name="termux_api_preferences_title">Termux:API</string>
-    <string name="termux_api_preferences_summary">Termux:API uygulaması tercihleri</string>
-    <string name="termux_float_preferences_title">Termux:Float</string>
-    <string name="termux_float_preferences_summary">Termux:Float uygulaması tercihleri</string>
-    <string name="termux_tasker_preferences_title">Termux:Tasker</string>
-    <string name="termux_tasker_preferences_summary">Termux:Tasker uygulaması tercihleri</string>
-    <string name="termux_widget_preferences_title">Termux:Widget</string>
-    <string name="termux_widget_preferences_summary">Termux:Widget uygulaması tercihleri</string>
+    <string name="termux_api_preferences_title">NexTermux:API</string>
+    <string name="termux_api_preferences_summary">NexTermux:API uygulaması tercihleri</string>
+    <string name="termux_float_preferences_title">NexTermux:Float</string>
+    <string name="termux_float_preferences_summary">NexTermux:Float uygulaması tercihleri</string>
+    <string name="termux_tasker_preferences_title">NexTermux:Tasker</string>
+    <string name="termux_tasker_preferences_summary">NexTermux:Tasker uygulaması tercihleri</string>
+    <string name="termux_widget_preferences_title">NexTermux:Widget</string>
+    <string name="termux_widget_preferences_summary">NexTermux:Widget uygulaması tercihleri</string>
     <string name="about_preference_title">Hakkında</string>
     <string name="donate_preference_title">Bağış yap</string>
 </resources>

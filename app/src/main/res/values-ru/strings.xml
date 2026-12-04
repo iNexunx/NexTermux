@@ -1,29 +1,29 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="application_name">NexTermux</string>
-    <string name="shared_user_label">Пользователь Termux</string>
-    <string name="permission_run_command_label">Выполнять команды в окружении Termux</string>
-    <string name="permission_run_command_description">выполнять произвольные команды в окружении Termux
+    <string name="shared_user_label">Пользователь NexTermux</string>
+    <string name="permission_run_command_label">Выполнять команды в окружении NexTermux</string>
+    <string name="permission_run_command_description">выполнять произвольные команды в окружении NexTermux
         и получать доступ к файлам</string>
     <string name="bootstrap_installer_body">Установка загрузочных пакетов…</string>
-    <string name="bootstrap_error_title">Ошибка начальной загрузки Termux</string>
-    <string name="bootstrap_error_body">Termux не удалось установить загрузочные пакеты.</string>
+    <string name="bootstrap_error_title">Ошибка начальной загрузки NexTermux</string>
+    <string name="bootstrap_error_body">NexTermux не удалось установить загрузочные пакеты.</string>
     <string name="bootstrap_error_abort">Отмена</string>
     <string name="bootstrap_error_try_again">Повторить</string>
     <string name="bootstrap_error_apk_bootstrap_variant_min_sdk_incompatible">Вариант загрузочного APK %1$s
-        установленного в данный момент приложения Termux не совместим с версией Android %2$s
+        установленного в данный момент приложения NexTermux не совместим с версией Android %2$s
         (sdk `%3$d`) на этом устройстве, и для него требуется минимальная версия Android %4$s (sdk `%5$d`).
-        \n\nУдалите приложение Termux и переустановите правильный вариант сборки APK.</string>
+        \n\nУдалите приложение NexTermux и переустановите правильный вариант сборки APK.</string>
     <string name="bootstrap_error_apk_bootstrap_variant_max_sdk_incompatible">Вариант загрузочного APK %1$s
-        установленного в данный момент приложения Termux не совместим с версией Android %2$s
+        установленного в данный момент приложения NexTermux не совместим с версией Android %2$s
         (sdk `%3$d`) на этом устройстве, и для него требуется максимальная версия Android %4$s (sdk `%5$d`).
-        \n\nУдалите приложение Termux и переустановите правильный вариант сборки APK.</string>
-    <string name="bootstrap_error_not_primary_user_message">Termux можно запускать только от имени основного пользователя.
-        \nДвоичные файлы начальной загрузки, собранные для Termux, имеют жёстко заданный путь $PREFIX и не могут быть установлены
+        \n\nУдалите приложение NexTermux и переустановите правильный вариант сборки APK.</string>
+    <string name="bootstrap_error_not_primary_user_message">NexTermux можно запускать только от имени основного пользователя.
+        \nДвоичные файлы начальной загрузки, собранные для NexTermux, имеют жёстко заданный путь $PREFIX и не могут быть установлены
         по какому-либо другому пути, кроме:\n%1$s.</string>
-    <string name="bootstrap_error_installed_on_portable_sd">Termux нельзя установить на портативную/внешнюю/съёмную карту SD
+    <string name="bootstrap_error_installed_on_portable_sd">NexTermux нельзя установить на портативную/внешнюю/съёмную карту SD
         вашего устройства.
-        \nДвоичные файлы начальной загрузки, собранные для Termux, имеют жёстко заданный путь $PREFIX и не могут быть установлены
+        \nДвоичные файлы начальной загрузки, собранные для NexTermux, имеют жёстко заданный путь $PREFIX и не могут быть установлены
         по какому-либо другому пути, кроме:\n%1$s.</string>
     <string name="action_new_session_multiline">Новая
 Сессия</string>
@@ -62,14 +62,14 @@
     <string name="action_report_issue">Сообщить о проблеме</string>
     <string name="msg_generating_report">Подготовка отчёта</string>
     <string name="msg_add_termux_debug_info">Добавить отладочную информацию termux в отчёт?</string>
-    <string name="error_styling_not_installed">Плагин Termux:Styling не установлен.</string>
+    <string name="error_styling_not_installed">Плагин NexTermux:Styling не установлен.</string>
     <string name="action_styling_install">Установить</string>
     <string name="notification_action_exit">Выход</string>
     <string name="notification_action_wake_lock">Включить wakelock</string>
     <string name="notification_action_wake_unlock">Отключить wakelock</string>
-    <string name="error_display_over_other_apps_permission_not_granted_to_start_terminal">Termux требует
+    <string name="error_display_over_other_apps_permission_not_granted_to_start_terminal">NexTermux требует
         разрешения \"Отображение поверх других приложений\" для запуска сессий терминала из фона в Android &gt;= 10.
-        Предоставьте его в Настройках -&gt; Приложения -&gt; Termux -&gt; Дополнительно</string>
+        Предоставьте его в Настройках -&gt; Приложения -&gt; NexTermux -&gt; Дополнительно</string>
     <string name="error_termux_service_invalid_execution_command_runner">Недопустимый исполнитель команд для TermuxService: `%1$s`</string>
     <string name="error_termux_service_unsupported_execution_command_runner">Неподдерживаемый исполнитель команд для TermuxService: `%1$s`</string>
     <string name="error_termux_service_unsupported_execution_command_shell_create_mode">Неподдерживаемый режим создания оболочки команд для TermuxService: `%1$s`</string>
@@ -83,9 +83,9 @@
     <string name="action_file_received_open_directory">Открыть каталог</string>
     <string name="error_termux_service_start_failed_general">Не удалось запустить TermuxService. Проверьте logcat, чтобы увидеть сообщение об исключении.</string>
     <string name="error_termux_service_start_failed_bg">Не удалось запустить TermuxService, пока приложение находилось в фоне, из-за ограничений фоновой работы Android.</string>
-    <string name="title_activity_termux_settings">Настройки Termux</string>
-    <string name="termux_preferences_title">Termux</string>
-    <string name="termux_preferences_summary">Настройки приложения Termux</string>
+    <string name="title_activity_termux_settings">Настройки NexTermux</string>
+    <string name="termux_preferences_title">NexTermux</string>
+    <string name="termux_preferences_summary">Настройки приложения NexTermux</string>
     <string name="termux_debugging_preferences_title">Отладка</string>
     <string name="termux_debugging_preferences_summary">Настройки отладки</string>
     <string name="termux_logging_header">Журналирование</string>
@@ -120,14 +120,14 @@
                     Её следует включить, чтобы попытаться устранить проблему, когда экранная клавиатура перекрывает часть дополнительных клавиш или отображения терминала.
                     Если это вызывает мерцание экрана на ваших устройствах, отключите её. (По умолчанию)</string>
 
-    <string name="termux_api_preferences_title">Termux:API</string>
-    <string name="termux_api_preferences_summary">Настройки приложения Termux:API</string>
-    <string name="termux_float_preferences_title">Termux:Float</string>
-    <string name="termux_float_preferences_summary">Настройки приложения Termux:Float</string>
-    <string name="termux_tasker_preferences_title">Termux:Tasker</string>
-    <string name="termux_tasker_preferences_summary">Настройки приложения Termux:Tasker</string>
-    <string name="termux_widget_preferences_title">Termux:Widget</string>
-    <string name="termux_widget_preferences_summary">Настройки приложения Termux:Widget</string>
+    <string name="termux_api_preferences_title">NexTermux:API</string>
+    <string name="termux_api_preferences_summary">Настройки приложения NexTermux:API</string>
+    <string name="termux_float_preferences_title">NexTermux:Float</string>
+    <string name="termux_float_preferences_summary">Настройки приложения NexTermux:Float</string>
+    <string name="termux_tasker_preferences_title">NexTermux:Tasker</string>
+    <string name="termux_tasker_preferences_summary">Настройки приложения NexTermux:Tasker</string>
+    <string name="termux_widget_preferences_title">NexTermux:Widget</string>
+    <string name="termux_widget_preferences_summary">Настройки приложения NexTermux:Widget</string>
     <string name="about_preference_title">О программе</string>
     <string name="donate_preference_title">Пожертвовать</string>
 </resources>

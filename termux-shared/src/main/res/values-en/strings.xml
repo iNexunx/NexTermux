@@ -82,7 +82,7 @@
     <string name="msg_report_issue">
         If you want to report this issue, copy its text from the options menu (the three dots in the top right corner) and post a
         report at one of the following links.
-        \n\nIf you are reporting a Termux app crash, include details about what you were doing when the crash occurred
+        \n\nIf you are reporting a NexTermux app crash, include details about what you were doing when the crash occurred
         and how to reproduce it, if possible.
         \n\nIf you are posting a report on GitHub, post it in the repository the report relates to.
         Issues opened or emails sent with **partial screenshots** instead of the copied text or a file of this report

@@ -1,29 +1,29 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="application_name">NexTermux</string>
-    <string name="shared_user_label">مستخدم Termux</string>
-    <string name="permission_run_command_label">تشغيل الأوامر في بيئة Termux</string>
-    <string name="permission_run_command_description">تنفيذ أوامر عشوائية داخل بيئة Termux
+    <string name="shared_user_label">مستخدم NexTermux</string>
+    <string name="permission_run_command_label">تشغيل الأوامر في بيئة NexTermux</string>
+    <string name="permission_run_command_description">تنفيذ أوامر عشوائية داخل بيئة NexTermux
         والوصول إلى الملفات</string>
     <string name="bootstrap_installer_body">جارٍ تثبيت حزم الإقلاع…</string>
-    <string name="bootstrap_error_title">خطأ في إقلاع Termux</string>
-    <string name="bootstrap_error_body">تعذّر على Termux تثبيت حزم الإقلاع.</string>
+    <string name="bootstrap_error_title">خطأ في إقلاع NexTermux</string>
+    <string name="bootstrap_error_body">تعذّر على NexTermux تثبيت حزم الإقلاع.</string>
     <string name="bootstrap_error_abort">إلغاء</string>
     <string name="bootstrap_error_try_again">إعادة المحاولة</string>
     <string name="bootstrap_error_apk_bootstrap_variant_min_sdk_incompatible">متغيّر الإقلاع في حزمة APK %1$s
-        لتطبيق Termux المثبّت حاليًا غير متوافق مع إصدار Android %2$s
+        لتطبيق NexTermux المثبّت حاليًا غير متوافق مع إصدار Android %2$s
         (sdk `%3$d`) على الجهاز، ويتطلب إصدارًا أدنى من Android %4$s (sdk `%5$d`).
-        \n\nألغِ تثبيت تطبيق Termux ثم أعد تثبيت متغيّر البناء الصحيح من حزمة APK.</string>
+        \n\nألغِ تثبيت تطبيق NexTermux ثم أعد تثبيت متغيّر البناء الصحيح من حزمة APK.</string>
     <string name="bootstrap_error_apk_bootstrap_variant_max_sdk_incompatible">متغيّر الإقلاع في حزمة APK %1$s
-        لتطبيق Termux المثبّت حاليًا غير متوافق مع إصدار Android %2$s
+        لتطبيق NexTermux المثبّت حاليًا غير متوافق مع إصدار Android %2$s
         (sdk `%3$d`) على الجهاز، ويتطلب إصدارًا أعلى من Android %4$s (sdk `%5$d`).
-        \n\nألغِ تثبيت تطبيق Termux ثم أعد تثبيت متغيّر البناء الصحيح من حزمة APK.</string>
-    <string name="bootstrap_error_not_primary_user_message">لا يمكن تشغيل Termux إلا بصفته المستخدم الأساسي.
-        \nملفات الإقلاع الثنائية المترجمة لـ Termux لها مسار $PREFIX ثابت ولا يمكن تثبيتها
+        \n\nألغِ تثبيت تطبيق NexTermux ثم أعد تثبيت متغيّر البناء الصحيح من حزمة APK.</string>
+    <string name="bootstrap_error_not_primary_user_message">لا يمكن تشغيل NexTermux إلا بصفته المستخدم الأساسي.
+        \nملفات الإقلاع الثنائية المترجمة لـ NexTermux لها مسار $PREFIX ثابت ولا يمكن تثبيتها
         في أي مسار آخر غير:\n%1$s.</string>
-    <string name="bootstrap_error_installed_on_portable_sd">لا يمكن تثبيت Termux على بطاقة SD
+    <string name="bootstrap_error_installed_on_portable_sd">لا يمكن تثبيت NexTermux على بطاقة SD
         محمولة/خارجية/قابلة للإزالة في جهازك.
-        \nملفات الإقلاع الثنائية المترجمة لـ Termux لها مسار $PREFIX ثابت ولا يمكن تثبيتها
+        \nملفات الإقلاع الثنائية المترجمة لـ NexTermux لها مسار $PREFIX ثابت ولا يمكن تثبيتها
         في أي مسار آخر غير:\n%1$s.</string>
     <string name="action_new_session_multiline">جلسة
 جديدة</string>
@@ -62,14 +62,14 @@
     <string name="action_report_issue">الإبلاغ عن مشكلة</string>
     <string name="msg_generating_report">جارٍ إنشاء التقرير</string>
     <string name="msg_add_termux_debug_info">هل تريد إضافة معلومات تصحيح الأخطاء من termux إلى التقرير؟</string>
-    <string name="error_styling_not_installed">تطبيق الإضافة Termux:Styling غير مثبّت.</string>
+    <string name="error_styling_not_installed">تطبيق الإضافة NexTermux:Styling غير مثبّت.</string>
     <string name="action_styling_install">تثبيت</string>
     <string name="notification_action_exit">خروج</string>
     <string name="notification_action_wake_lock">اكتساب قفل الإيقاظ</string>
     <string name="notification_action_wake_unlock">تحرير قفل الإيقاظ</string>
-    <string name="error_display_over_other_apps_permission_not_granted_to_start_terminal">يتطلب Termux
+    <string name="error_display_over_other_apps_permission_not_granted_to_start_terminal">يتطلب NexTermux
         إذن \"العرض فوق التطبيقات الأخرى\" لبدء جلسات الطرفية من الخلفية على Android &gt;= 10.
-        امنح الإذن من الإعدادات -&gt; التطبيقات -&gt; Termux -&gt; متقدم</string>
+        امنح الإذن من الإعدادات -&gt; التطبيقات -&gt; NexTermux -&gt; متقدم</string>
     <string name="error_termux_service_invalid_execution_command_runner">مشغّل أوامر التنفيذ غير صالح لـ TermuxService: `%1$s`</string>
     <string name="error_termux_service_unsupported_execution_command_runner">مشغّل أوامر التنفيذ غير مدعوم في TermuxService: `%1$s`</string>
     <string name="error_termux_service_unsupported_execution_command_shell_create_mode">وضع إنشاء shell لأوامر التنفيذ غير مدعوم في TermuxService: `%1$s`</string>
@@ -83,9 +83,9 @@
     <string name="action_file_received_open_directory">فتح المجلد</string>
     <string name="error_termux_service_start_failed_general">تعذّر بدء TermuxService. تحقّق من logcat لمعرفة رسالة الاستثناء.</string>
     <string name="error_termux_service_start_failed_bg">تعذّر بدء TermuxService أثناء وجود التطبيق في الخلفية بسبب قيود Android على التشغيل في الخلفية.</string>
-    <string name="title_activity_termux_settings">إعدادات Termux</string>
-    <string name="termux_preferences_title">Termux</string>
-    <string name="termux_preferences_summary">تفضيلات تطبيق Termux</string>
+    <string name="title_activity_termux_settings">إعدادات NexTermux</string>
+    <string name="termux_preferences_title">NexTermux</string>
+    <string name="termux_preferences_summary">تفضيلات تطبيق NexTermux</string>
     <string name="termux_debugging_preferences_title">تصحيح الأخطاء</string>
     <string name="termux_debugging_preferences_summary">تفضيلات تصحيح الأخطاء</string>
     <string name="termux_logging_header">التسجيل</string>
@@ -120,14 +120,14 @@
                     يجب تفعيله للمحاولة تصحيح المشكلة التي تغطي فيها لوحة المفاتيح الافتراضية جزءًا من المفاتيح الإضافية أو عرض الطرفية.
                     إذا تسبب ذلك في وميض الشاشة على أجهزتك، فقم بتعطيله. (الافتراضي)</string>
 
-    <string name="termux_api_preferences_title">Termux:API</string>
-    <string name="termux_api_preferences_summary">تفضيلات تطبيق Termux:API</string>
-    <string name="termux_float_preferences_title">Termux:Float</string>
-    <string name="termux_float_preferences_summary">تفضيلات تطبيق Termux:Float</string>
-    <string name="termux_tasker_preferences_title">Termux:Tasker</string>
-    <string name="termux_tasker_preferences_summary">تفضيلات تطبيق Termux:Tasker</string>
-    <string name="termux_widget_preferences_title">Termux:Widget</string>
-    <string name="termux_widget_preferences_summary">تفضيلات تطبيق Termux:Widget</string>
+    <string name="termux_api_preferences_title">NexTermux:API</string>
+    <string name="termux_api_preferences_summary">تفضيلات تطبيق NexTermux:API</string>
+    <string name="termux_float_preferences_title">NexTermux:Float</string>
+    <string name="termux_float_preferences_summary">تفضيلات تطبيق NexTermux:Float</string>
+    <string name="termux_tasker_preferences_title">NexTermux:Tasker</string>
+    <string name="termux_tasker_preferences_summary">تفضيلات تطبيق NexTermux:Tasker</string>
+    <string name="termux_widget_preferences_title">NexTermux:Widget</string>
+    <string name="termux_widget_preferences_summary">تفضيلات تطبيق NexTermux:Widget</string>
     <string name="about_preference_title">حول</string>
     <string name="donate_preference_title">تبرع</string>
 </resources>
