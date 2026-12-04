@@ -102,6 +102,10 @@ public final class TerminalWallpaperHelper {
         ImageView wallpaperView = ta.findViewById(R.id.terminal_wallpaper_image);
         View wallpaperOverlay = ta.findViewById(R.id.terminal_wallpaper_overlay);
         View wallpaperContainer = ta.findViewById(R.id.terminal_wallpaper_container);
+        View toolbarContainer = ta.findViewById(R.id.terminal_toolbar_container);
+        View stripContainer = ta.findViewById(R.id.session_strip_container);
+        View rootRelative = ta.findViewById(R.id.activity_termux_root_relative_layout);
+        View rootView = ta.findViewById(R.id.activity_termux_root_view);
         boolean hasViews = terminalView != null && contentContainer != null && wallpaperView != null;
 
         if (!hasWallpaper(ta)) {
@@ -116,6 +120,10 @@ public final class TerminalWallpaperHelper {
                 }
                 contentContainer.setBackground(null);
                 if (wallpaperContainer != null) wallpaperContainer.setBackground(null);
+                if (rootRelative != null) rootRelative.setBackground(null);
+                if (rootView != null) rootView.setBackground(null);
+                restoreContainerBackground(ta, toolbarContainer);
+                restoreContainerBackground(ta, stripContainer);
                 terminalView.setBackground(null);
                 terminalView.setTerminalWallpaper(null, 0);
                 terminalView.setTerminalBackgroundAlpha(1f);
@@ -147,6 +155,10 @@ public final class TerminalWallpaperHelper {
             }
             contentContainer.setBackground(null);
             if (wallpaperContainer != null) wallpaperContainer.setBackground(null);
+            if (rootRelative != null) rootRelative.setBackground(null);
+            if (rootView != null) rootView.setBackground(null);
+            if (toolbarContainer != null) toolbarContainer.setBackgroundColor(android.graphics.Color.TRANSPARENT);
+            if (stripContainer != null) stripContainer.setBackgroundColor(android.graphics.Color.TRANSPARENT);
             terminalView.setBackground(null);
             terminalView.setTerminalWallpaper(bitmap, overlayColor);
             terminalView.setTerminalBackgroundAlpha(0f);
@@ -182,6 +194,18 @@ public final class TerminalWallpaperHelper {
             return com.termux.shared.theme.ThemeUtils.getSystemAttrColor(terminalView.getContext(), android.R.attr.windowBackground, 0xFF000000);
         } catch (Throwable ignored) {}
         return 0xFF000000;
+    }
+
+    private static void restoreContainerBackground(Activity activity, View view) {
+        if (view == null) return;
+        try {
+            android.util.TypedValue outValue = new android.util.TypedValue();
+            if (activity.getTheme().resolveAttribute(com.google.android.material.R.attr.colorSurface, outValue, true)) {
+                view.setBackgroundColor(outValue.data);
+                return;
+            }
+        } catch (Throwable ignored) {}
+        view.setBackground(null);
     }
 
     private static int withAlpha(int color, int alpha) {
