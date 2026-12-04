@@ -168,7 +168,7 @@ public class M3AppearancePreferencesFragment extends M3PreferenceFragment {
                     .edit()
                     .putString(M3ThemeHelper.PREF_ACCENT, val)
                     .putString(M3ThemeHelper.PREF_SEED_COLOR, M3ThemeHelper.getSeedColor(val))
-                    .apply();
+                    .commit();
                 setValueSilently(preference, val);
                 M3ThemeHelper.recreateInstantly(getActivity());
                 com.termux.app.TermuxActivity.updateTermuxActivityStyling(requireContext(), true);
@@ -180,7 +180,7 @@ public class M3AppearancePreferencesFragment extends M3PreferenceFragment {
                 PreferenceManager.getDefaultSharedPreferences(requireContext())
                     .edit()
                     .putString(M3ThemeHelper.PREF_MODE, val)
-                    .apply();
+                    .commit();
                 setValueSilently(preference, val);
                 M3ThemeHelper.applyMode(requireContext());
                 M3ThemeHelper.recreateInstantly(getActivity());
@@ -190,7 +190,10 @@ public class M3AppearancePreferencesFragment extends M3PreferenceFragment {
             if ("m3_language".equals(key)) {
                 String current = PreferenceManager.getDefaultSharedPreferences(requireContext()).getString(M3ThemeHelper.PREF_LANGUAGE, "system");
                 if (val.equals(current)) return false;
-                PreferenceManager.getDefaultSharedPreferences(requireContext()).edit().putString(M3ThemeHelper.PREF_LANGUAGE, val).apply();
+                android.content.SharedPreferences.Editor e = PreferenceManager.getDefaultSharedPreferences(requireContext()).edit();
+                if ("system".equals(val) || val.isEmpty()) e.remove(M3ThemeHelper.PREF_LANGUAGE);
+                else e.putString(M3ThemeHelper.PREF_LANGUAGE, val);
+                e.commit();
                 setValueSilently(preference, val);
                 M3ThemeHelper.applyLanguage(requireContext());
                 M3ThemeHelper.recreateInstantly(getActivity());

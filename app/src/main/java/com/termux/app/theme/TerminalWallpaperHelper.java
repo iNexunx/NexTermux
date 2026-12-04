@@ -132,9 +132,14 @@ public final class TerminalWallpaperHelper {
         boolean hasViews = terminalView != null && contentContainer != null && wallpaperView != null;
 
         if (!hasWallpaper(ta)) {
+            boolean wasApplied = sCachedWallpaperBitmap != null || (wallpaperView != null && wallpaperView.getVisibility() == View.VISIBLE);
             sCachedWallpaperBitmap = null;
             sCachedWallpaperOverlayColor = 0;
-            if (hasViews) {
+            sCachedWallpaperPath = null;
+            sCachedWallpaperMtime = 0L;
+            sCachedWallpaperSize = 0L;
+            sCachedWallpaperSampleMax = 0;
+            if (wasApplied && hasViews) {
                 wallpaperView.setImageDrawable(null);
                 wallpaperView.setVisibility(View.GONE);
                 if (wallpaperOverlay != null) {
@@ -151,8 +156,8 @@ public final class TerminalWallpaperHelper {
                 terminalView.setTerminalWallpaper(null, 0);
                 terminalView.setTerminalBackgroundAlpha(1f);
                 terminalView.invalidate();
+                ta.refreshSessionStrip();
             }
-            ta.refreshSessionStrip();
             return;
         }
 

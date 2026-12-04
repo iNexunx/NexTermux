@@ -891,19 +891,19 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
             String name = (session.mSessionName == null) ? "" : session.mSessionName.trim();
             String title = session.getTitle();
             title = (title == null) ? "" : title.trim();
-            if ("~".equals(title)) title = ""; // plain home marker is noisy in compact strip
+            boolean hasRealName = !name.isEmpty() && !"~".equals(name);
+            boolean hasRealTitle = !title.isEmpty() && !"~".equals(title);
             String display;
-            if (!name.isEmpty() && !title.isEmpty() && !name.equals(title) && !"~".equals(name)) {
-                display = name + " • " + shortenSessionLabel(title);
-            } else if (!name.isEmpty() && !"~".equals(name)) {
+            if (hasRealName) {
                 display = name;
-            } else if (!title.isEmpty()) {
+            } else if (hasRealTitle) {
                 display = shortenSessionLabel(title);
+                if (display.isEmpty()) display = title;
             } else {
-                display = "";
+                display = getString(R.string.action_new_session);
             }
-            if (!display.equals(nameLabel.getText().toString())) nameLabel.setText(display);
-            nameLabel.setVisibility(display.isEmpty() ? View.GONE : View.VISIBLE);
+            if (!display.contentEquals(nameLabel.getText())) nameLabel.setText(display);
+            nameLabel.setVisibility(View.VISIBLE);
         }
 
         for (int i = 1; i < wrapper.getChildCount(); i++) {
