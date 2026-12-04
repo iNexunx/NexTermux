@@ -564,15 +564,10 @@ public class TermuxTerminalSessionActivityClient extends TermuxTerminalSessionCl
         StringBuilder toastTitle = new StringBuilder("[" + (indexOfSession + 1) + "]");
 
         String name = session.mSessionName == null ? "" : session.mSessionName.trim();
-        String title = session.getTitle();
-        title = (title == null) ? "" : title.trim();
         boolean hasRealName = !TextUtils.isEmpty(name) && !"~".equals(name);
-        boolean hasRealTitle = !TextUtils.isEmpty(title) && !"~".equals(title);
 
         if (hasRealName) {
             toastTitle.append(" ").append(name);
-        } else if (hasRealTitle) {
-            toastTitle.append(" ").append(title);
         } else {
             toastTitle.append(" ").append(mActivity.getString(R.string.action_new_session));
         }
