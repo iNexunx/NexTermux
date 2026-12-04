@@ -58,8 +58,8 @@
     </string-array>
 
     <string name="m3_notification_subtext">Touchez pour ouvrir le tiroir</string>
-    <string name="m3_notification_wakelock_on">· Wakelock activé</string>
-    <string name="m3_notification_wakelock_off">· Wakelock désactivé</string>
+    <string name="m3_notification_wakelock_on">Wakelock activé</string>
+    <string name="m3_notification_wakelock_off">Wakelock désactivé</string>
     <plurals name="m3_notification_sessions">
         <item quantity="one">%d session</item>
         <item quantity="other">%d sessions</item>

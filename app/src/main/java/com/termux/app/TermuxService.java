@@ -844,7 +844,7 @@ public final class TermuxService extends Service implements AppShell.AppShellCli
             notificationText += " • " + res.getQuantityString(R.plurals.m3_notification_tasks, taskCount, taskCount);
         }
         String wakeStatus = mWakeLock != null ? res.getString(R.string.m3_notification_wakelock_on) : res.getString(R.string.m3_notification_wakelock_off);
-        String contentText = notificationText + wakeStatus;
+        String contentText = notificationText + " • " + wakeStatus;
         String bigText = contentText;
 
         final boolean wakeLockHeld = mWakeLock != null;

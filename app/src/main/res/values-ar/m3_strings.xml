@@ -58,8 +58,8 @@
     </string-array>
 
     <string name="m3_notification_subtext">انقر لفتح الدرج</string>
-    <string name="m3_notification_wakelock_on">· منع السكون مفعّل</string>
-    <string name="m3_notification_wakelock_off">· منع السكون متوقف</string>
+    <string name="m3_notification_wakelock_on">منع السكون مفعّل</string>
+    <string name="m3_notification_wakelock_off">منع السكون متوقف</string>
     <plurals name="m3_notification_sessions">
         <item quantity="one">%d جلسة</item>
         <item quantity="other">%d جلسات</item>

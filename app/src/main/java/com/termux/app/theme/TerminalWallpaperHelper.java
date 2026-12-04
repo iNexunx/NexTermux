@@ -30,12 +30,25 @@ public final class TerminalWallpaperHelper {
 
     private static Bitmap sCachedWallpaperBitmap;
     private static int sCachedWallpaperOverlayColor;
+    private static String sCachedWallpaperPath;
+    private static long sCachedWallpaperMtime;
+    private static long sCachedWallpaperSize;
+    private static int sCachedWallpaperSampleMax;
 
     private TerminalWallpaperHelper() {}
 
     public static Bitmap getCachedWallpaperBitmap() { return sCachedWallpaperBitmap; }
 
     public static int getCachedWallpaperOverlayColor() { return sCachedWallpaperOverlayColor; }
+
+    private static boolean canReuseCachedBitmap(File file, int sampleMax) {
+        return sCachedWallpaperBitmap != null && !sCachedWallpaperBitmap.isRecycled()
+            && file != null
+            && sCachedWallpaperSampleMax == sampleMax
+            && file.getAbsolutePath().equals(sCachedWallpaperPath)
+            && sCachedWallpaperMtime == file.lastModified()
+            && sCachedWallpaperSize == file.length();
+    }
 
     public static String getWallpaperUri(Context context) {
         if (context == null) return "";
@@ -92,6 +105,16 @@ public final class TerminalWallpaperHelper {
             //noinspection ResultOfMethodCallIgnored
             file.delete();
         }
+        clearCachedBitmap();
+    }
+
+    private static void clearCachedBitmap() {
+        sCachedWallpaperBitmap = null;
+        sCachedWallpaperOverlayColor = 0;
+        sCachedWallpaperPath = null;
+        sCachedWallpaperMtime = 0L;
+        sCachedWallpaperSize = 0L;
+        sCachedWallpaperSampleMax = 0;
     }
 
     public static void applyToActivity(Activity activity) {
@@ -133,7 +156,9 @@ public final class TerminalWallpaperHelper {
             return;
         }
 
-        Bitmap bitmap = decodeWallpaper(getWallpaperFile(ta));
+        File wallpaperFile = getWallpaperFile(ta);
+        int sampleMax = computeWallpaperSampleMax(ta, wallpaperContainer != null ? wallpaperContainer : contentContainer);
+        Bitmap bitmap = decodeWallpaper(wallpaperFile, sampleMax);
         if (bitmap == null) {
             clearWallpaper(ta);
             applyToActivity(activity);
@@ -167,18 +192,45 @@ public final class TerminalWallpaperHelper {
         ta.refreshSessionStrip();
     }
 
-    private static Bitmap decodeWallpaper(File file) {
+    private static int computeWallpaperSampleMax(Activity activity, View target) {
+        int w = target != null ? target.getWidth() : 0;
+        int h = target != null ? target.getHeight() : 0;
+        if (w <= 0 || h <= 0) {
+            try {
+                android.util.DisplayMetrics dm = activity.getResources().getDisplayMetrics();
+                w = dm.widthPixels;
+                h = dm.heightPixels;
+            } catch (Throwable ignored) {
+                w = 1080;
+                h = 1920;
+            }
+        }
+        int max = Math.max(w, h);
+        // Cap to keep memory/decoding cheap while still looking sharp on-screen.
+        max = Math.max(720, Math.min(max, 1920));
+        return max;
+    }
+
+    private static Bitmap decodeWallpaper(File file, int sampleMax) {
         try {
+            if (canReuseCachedBitmap(file, sampleMax)) return sCachedWallpaperBitmap;
             BitmapFactory.Options bounds = new BitmapFactory.Options();
             bounds.inJustDecodeBounds = true;
             BitmapFactory.decodeFile(file.getAbsolutePath(), bounds);
-            int max = 1920;
+            int max = Math.max(720, sampleMax);
             int sample = 1;
             while ((bounds.outWidth / sample) > max || (bounds.outHeight / sample) > max) sample *= 2;
             BitmapFactory.Options opts = new BitmapFactory.Options();
             opts.inSampleSize = Math.max(1, sample);
             opts.inPreferredConfig = Bitmap.Config.ARGB_8888;
-            return BitmapFactory.decodeFile(file.getAbsolutePath(), opts);
+            Bitmap decoded = BitmapFactory.decodeFile(file.getAbsolutePath(), opts);
+            if (decoded != null) {
+                sCachedWallpaperPath = file.getAbsolutePath();
+                sCachedWallpaperMtime = file.lastModified();
+                sCachedWallpaperSize = file.length();
+                sCachedWallpaperSampleMax = sampleMax;
+            }
+            return decoded;
         } catch (Throwable ignored) {
             return null;
         }

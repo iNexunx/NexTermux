@@ -58,8 +58,8 @@
     </string-array>
 
     <string name="m3_notification_subtext">Çekmeceyi açmak için dokunun</string>
-    <string name="m3_notification_wakelock_on">· Wakelock açık</string>
-    <string name="m3_notification_wakelock_off">· Wakelock kapalı</string>
+    <string name="m3_notification_wakelock_on">Wakelock açık</string>
+    <string name="m3_notification_wakelock_off">Wakelock kapalı</string>
     <plurals name="m3_notification_sessions">
         <item quantity="one">%d oturum</item>
         <item quantity="other">%d oturum</item>

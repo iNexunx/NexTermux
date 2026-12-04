@@ -760,7 +760,8 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
         if (sessions.isEmpty()) { strip.removeAllViews(); container.setVisibility(View.GONE); return; }
         container.setVisibility(View.VISIBLE);
         TerminalSession current = getCurrentSession();
-        int pipW = dp(96), pipH = dp(56), gap = dp(4);
+        int pipW = getSessionPipWidthPx(sessions.size());
+        int pipH = dp(56), gap = dp(4);
 
         for (int i = strip.getChildCount() - 1; i >= 0; i--) {
             View child = strip.getChildAt(i);
@@ -792,6 +793,20 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
             if (child instanceof LinearLayout && child.getTag() == session) return (LinearLayout) child;
         }
         return null;
+    }
+
+    private int getSessionPipWidthPx(int sessionCount) {
+        int count = Math.max(1, sessionCount);
+        int screenWidth = getResources().getDisplayMetrics().widthPixels;
+        int containerSideMargins = dp(16); // session_strip_container start+end margins
+        int stripPadding = dp(12); // start(8)+end(4)
+        int gap = dp(8);
+        int available = Math.max(dp(72), screenWidth - containerSideMargins - stripPadding - (gap * Math.max(0, count - 1)));
+        int fit = available / count;
+        int min = dp(84);
+        int max = dp(124);
+        if (count <= 3) return Math.min(max, Math.max(min, fit));
+        return Math.max(min, Math.min(max, fit));
     }
 
     private LinearLayout createSessionStripWrapper(TerminalSession session, int pipW, int pipH, int gap) {
@@ -852,6 +867,17 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
     }
 
     private void updateSessionStripWrapper(LinearLayout wrapper, TerminalSession session, int index, TerminalSession current) {
+        // Keep width in sync when session count changes (3/4/5+).
+        int pipW = getSessionPipWidthPx(mTermuxService != null ? mTermuxService.getTermuxSessionsSize() : 1);
+        LinearLayout.LayoutParams wlp = (LinearLayout.LayoutParams) wrapper.getLayoutParams();
+        if (wlp == null || wlp.width != pipW) {
+            if (wlp == null) wlp = new LinearLayout.LayoutParams(pipW, LinearLayout.LayoutParams.WRAP_CONTENT);
+            wlp.width = pipW;
+            wlp.height = LinearLayout.LayoutParams.WRAP_CONTENT;
+            wlp.setMarginEnd(dp(8));
+            wrapper.setLayoutParams(wlp);
+        }
+
         LinearLayout labelRow = (LinearLayout) wrapper.getChildAt(0);
         com.google.android.material.textview.MaterialTextView badge =
             (com.google.android.material.textview.MaterialTextView) labelRow.getChildAt(0);
@@ -863,18 +889,48 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
             com.google.android.material.textview.MaterialTextView nameLabel =
                 (com.google.android.material.textview.MaterialTextView) nameView;
             String name = (session.mSessionName == null) ? "" : session.mSessionName.trim();
-            if (!name.equals(nameLabel.getText().toString())) nameLabel.setText(name);
-            nameLabel.setVisibility(name.isEmpty() ? View.GONE : View.VISIBLE);
+            String title = session.getTitle();
+            title = (title == null) ? "" : title.trim();
+            if ("~".equals(title)) title = ""; // plain home marker is noisy in compact strip
+            String display;
+            if (!name.isEmpty() && !title.isEmpty() && !name.equals(title) && !"~".equals(name)) {
+                display = name + " • " + shortenSessionLabel(title);
+            } else if (!name.isEmpty() && !"~".equals(name)) {
+                display = name;
+            } else if (!title.isEmpty()) {
+                display = shortenSessionLabel(title);
+            } else {
+                display = "";
+            }
+            if (!display.equals(nameLabel.getText().toString())) nameLabel.setText(display);
+            nameLabel.setVisibility(display.isEmpty() ? View.GONE : View.VISIBLE);
         }
 
         for (int i = 1; i < wrapper.getChildCount(); i++) {
             View child = wrapper.getChildAt(i);
             if (child instanceof com.termux.app.terminal.MiniTerminalPipView) {
+                LinearLayout.LayoutParams pipLp = (LinearLayout.LayoutParams) child.getLayoutParams();
+                int pipH = dp(56);
+                if (pipLp == null || pipLp.width != pipW || pipLp.height != pipH) {
+                    child.setLayoutParams(new LinearLayout.LayoutParams(pipW, pipH));
+                }
                 com.termux.app.terminal.MiniTerminalPipView pip = (com.termux.app.terminal.MiniTerminalPipView) child;
                 pip.setSession(session);
                 pip.setActive(session == current);
             }
         }
+    }
+
+    private static String shortenSessionLabel(String value) {
+        if (value == null) return "";
+        String v = value.trim();
+        if (v.isEmpty() || "~".equals(v)) return "";
+        // Show basename-like tail for long paths/titles to keep pips readable.
+        if (v.length() > 18 && v.contains("/")) {
+            int slash = v.lastIndexOf('/');
+            if (slash >= 0 && slash < v.length() - 1) v = v.substring(slash + 1);
+        }
+        return v;
     }
 
     public void notifyPipUpdate(TerminalSession session) {

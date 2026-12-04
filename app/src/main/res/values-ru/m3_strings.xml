@@ -58,8 +58,8 @@
     </string-array>
 
     <string name="m3_notification_subtext">Нажмите, чтобы открыть панель</string>
-    <string name="m3_notification_wakelock_on">· Блокировка сна включена</string>
-    <string name="m3_notification_wakelock_off">· Блокировка сна выключена</string>
+    <string name="m3_notification_wakelock_on">Блокировка сна включена</string>
+    <string name="m3_notification_wakelock_off">Блокировка сна выключена</string>
     <plurals name="m3_notification_sessions">
         <item quantity="one">%d сессия</item>
         <item quantity="other">%d сессий</item>

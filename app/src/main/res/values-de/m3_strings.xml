@@ -58,8 +58,8 @@
     </string-array>
 
     <string name="m3_notification_subtext">Tippen, um die Seitenleiste zu öffnen</string>
-    <string name="m3_notification_wakelock_on">· Wakelock an</string>
-    <string name="m3_notification_wakelock_off">· Wakelock aus</string>
+    <string name="m3_notification_wakelock_on">Wakelock an</string>
+    <string name="m3_notification_wakelock_off">Wakelock aus</string>
     <plurals name="m3_notification_sessions">
         <item quantity="one">%d Sitzung</item>
         <item quantity="other">%d Sitzungen</item>

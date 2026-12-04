@@ -58,8 +58,8 @@
     </string-array>
 
     <string name="m3_notification_subtext">Ketuk untuk membuka laci</string>
-    <string name="m3_notification_wakelock_on">· Wakelock aktif</string>
-    <string name="m3_notification_wakelock_off">· Wakelock nonaktif</string>
+    <string name="m3_notification_wakelock_on">Wakelock aktif</string>
+    <string name="m3_notification_wakelock_off">Wakelock nonaktif</string>
     <plurals name="m3_notification_sessions">
         <item quantity="one">%d sesi</item>
         <item quantity="other">%d sesi</item>

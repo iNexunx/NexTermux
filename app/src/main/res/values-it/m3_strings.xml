@@ -58,8 +58,8 @@
     </string-array>
 
     <string name="m3_notification_subtext">Tocca per aprire il cassetto</string>
-    <string name="m3_notification_wakelock_on">· Wakelock attivo</string>
-    <string name="m3_notification_wakelock_off">· Wakelock disattivo</string>
+    <string name="m3_notification_wakelock_on">Wakelock attivo</string>
+    <string name="m3_notification_wakelock_off">Wakelock disattivo</string>
     <plurals name="m3_notification_sessions">
         <item quantity="one">%d sessione</item>
         <item quantity="other">%d sessioni</item>
