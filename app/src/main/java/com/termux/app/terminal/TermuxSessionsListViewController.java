@@ -65,36 +65,18 @@ public class TermuxSessionsListViewController extends ArrayAdapter<TermuxSession
         sessionNumberView.setText(String.valueOf(position + 1));
 
         String name = sessionAtRow.mSessionName;
-        String sessionTitle = sessionAtRow.getTitle();
         String sessionNamePart = (name == null) ? "" : name.trim();
-        String sessionTitlePart = (sessionTitle == null) ? "" : sessionTitle.trim();
-        String defaultName = mActivity.getString(R.string.action_new_session);
+        boolean hasRealName = !TextUtils.isEmpty(sessionNamePart) && !"~".equals(sessionNamePart);
 
         String fullSessionTitle;
-        int boldEnd = 0;
-        if (TextUtils.isEmpty(sessionNamePart)) {
-            if (TextUtils.isEmpty(sessionTitlePart)) {
-                fullSessionTitle = defaultName;
-                boldEnd = fullSessionTitle.length();
-            } else {
-                fullSessionTitle = defaultName + " • " + sessionTitlePart;
-                boldEnd = defaultName.length();
-            }
+        if (hasRealName) {
+            fullSessionTitle = sessionNamePart;
         } else {
-            if (TextUtils.isEmpty(sessionTitlePart) || TextUtils.equals(sessionNamePart, sessionTitlePart)) {
-                fullSessionTitle = sessionNamePart;
-                boldEnd = fullSessionTitle.length();
-            } else {
-                fullSessionTitle = sessionNamePart + " • " + sessionTitlePart;
-                boldEnd = sessionNamePart.length();
-            }
+            fullSessionTitle = mActivity.getString(R.string.action_new_session);
         }
 
         SpannableString fullSessionTitleStyled = new SpannableString(fullSessionTitle);
-        if (boldEnd > 0)
-            fullSessionTitleStyled.setSpan(boldSpan, 0, boldEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        if (boldEnd < fullSessionTitle.length())
-            fullSessionTitleStyled.setSpan(italicSpan, boldEnd, fullSessionTitle.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        fullSessionTitleStyled.setSpan(boldSpan, 0, fullSessionTitle.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         sessionTitleView.setText(fullSessionTitleStyled);
 
         boolean sessionRunning = sessionAtRow.isRunning();

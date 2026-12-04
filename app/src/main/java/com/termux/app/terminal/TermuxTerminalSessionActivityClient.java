@@ -562,14 +562,14 @@ public class TermuxTerminalSessionActivityClient extends TermuxTerminalSessionCl
         final int indexOfSession = service.getIndexOfSession(session);
         if (indexOfSession < 0) return null;
         StringBuilder toastTitle = new StringBuilder("[" + (indexOfSession + 1) + "]");
-        if (!TextUtils.isEmpty(session.mSessionName)) {
-            toastTitle.append(" ").append(session.mSessionName);
-        }
-        String title = session.getTitle();
-        if (!TextUtils.isEmpty(title)) {
-            // Space to "[${NR}] or newline after session name:
-            toastTitle.append(session.mSessionName == null ? " " : "\n");
-            toastTitle.append(title);
+
+        String name = session.mSessionName == null ? "" : session.mSessionName.trim();
+        boolean hasRealName = !TextUtils.isEmpty(name) && !"~".equals(name);
+
+        if (hasRealName) {
+            toastTitle.append(" ").append(name);
+        } else {
+            toastTitle.append(" ").append(mActivity.getString(R.string.action_new_session));
         }
         return toastTitle.toString();
     }
