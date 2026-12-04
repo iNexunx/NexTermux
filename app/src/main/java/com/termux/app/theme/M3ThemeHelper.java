@@ -172,7 +172,27 @@ public final class M3ThemeHelper {
     }
 
     public static void applyLanguage(Context context) {
-        java.util.Locale.setDefault(resolveLocale(context));
+        java.util.Locale locale = resolveLocale(context);
+        java.util.Locale.setDefault(locale);
+        updateResourcesLocale(context, locale);
+        Context app = context == null ? null : context.getApplicationContext();
+        if (app != null && app != context) updateResourcesLocale(app, locale);
+    }
+
+    private static void updateResourcesLocale(Context context, java.util.Locale locale) {
+        if (context == null || locale == null) return;
+        try {
+            android.content.res.Resources res = context.getResources();
+            android.content.res.Configuration config = new android.content.res.Configuration(res.getConfiguration());
+            config.setLocale(locale);
+            config.setLayoutDirection(locale);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                android.os.LocaleList localeList = new android.os.LocaleList(locale);
+                android.os.LocaleList.setDefault(localeList);
+                config.setLocales(localeList);
+            }
+            res.updateConfiguration(config, res.getDisplayMetrics());
+        } catch (Throwable ignored) {}
     }
 
     public static Context wrapContext(Context context) {
@@ -181,6 +201,11 @@ public final class M3ThemeHelper {
         Configuration config = new Configuration(context.getResources().getConfiguration());
         config.setLocale(locale);
         config.setLayoutDirection(locale);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+            android.os.LocaleList localeList = new android.os.LocaleList(locale);
+            android.os.LocaleList.setDefault(localeList);
+            config.setLocales(localeList);
+        }
         return context.createConfigurationContext(config);
     }
 
