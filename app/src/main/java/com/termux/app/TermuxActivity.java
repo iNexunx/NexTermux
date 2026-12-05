@@ -889,8 +889,19 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
             com.google.android.material.textview.MaterialTextView nameLabel =
                 (com.google.android.material.textview.MaterialTextView) nameView;
             String name = (session.mSessionName == null) ? "" : session.mSessionName.trim();
+            String title = session.getTitle();
+            title = (title == null) ? "" : title.trim();
             boolean hasRealName = !name.isEmpty() && !"~".equals(name);
-            String display = hasRealName ? name : getString(R.string.action_new_session);
+            boolean hasRealTitle = !title.isEmpty() && !"~".equals(title);
+            String display;
+            if (hasRealName) {
+                display = name;
+            } else if (hasRealTitle) {
+                display = shortenSessionLabel(title);
+                if (display.isEmpty()) display = title;
+            } else {
+                display = getString(R.string.action_new_session);
+            }
             if (!display.contentEquals(nameLabel.getText())) nameLabel.setText(display);
             nameLabel.setVisibility(View.VISIBLE);
         }

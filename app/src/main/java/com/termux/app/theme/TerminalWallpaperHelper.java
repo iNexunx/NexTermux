@@ -150,7 +150,7 @@ public final class TerminalWallpaperHelper {
                 if (wallpaperContainer != null) wallpaperContainer.setBackground(null);
                 if (rootRelative != null) rootRelative.setBackground(null);
                 if (rootView != null) rootView.setBackground(null);
-                restoreContainerBackground(ta, toolbarContainer);
+                restoreToolbarBackground(ta, toolbarContainer);
                 restoreContainerBackground(ta, stripContainer);
                 terminalView.setBackground(null);
                 terminalView.setTerminalWallpaper(null, 0);
@@ -187,7 +187,7 @@ public final class TerminalWallpaperHelper {
             if (wallpaperContainer != null) wallpaperContainer.setBackground(null);
             if (rootRelative != null) rootRelative.setBackground(null);
             if (rootView != null) rootView.setBackground(null);
-            if (toolbarContainer != null) toolbarContainer.setBackgroundColor(android.graphics.Color.TRANSPARENT);
+            applyToolbarBackground(ta, toolbarContainer);
             if (stripContainer != null) stripContainer.setBackgroundColor(android.graphics.Color.TRANSPARENT);
             terminalView.setBackground(null);
             terminalView.setTerminalWallpaper(bitmap, overlayColor);
@@ -251,6 +251,39 @@ public final class TerminalWallpaperHelper {
             return com.termux.shared.theme.ThemeUtils.getSystemAttrColor(terminalView.getContext(), android.R.attr.windowBackground, 0xFF000000);
         } catch (Throwable ignored) {}
         return 0xFF000000;
+    }
+
+    private static void applyToolbarBackground(Activity activity, View toolbarContainer) {
+        if (toolbarContainer instanceof com.google.android.material.card.MaterialCardView) {
+            ((com.google.android.material.card.MaterialCardView) toolbarContainer)
+                .setCardBackgroundColor(android.graphics.Color.TRANSPARENT);
+        } else if (toolbarContainer != null) {
+            toolbarContainer.setBackgroundColor(android.graphics.Color.TRANSPARENT);
+        }
+        View textInput = activity.findViewById(R.id.terminal_toolbar_text_input);
+        if (textInput != null) textInput.setBackgroundColor(android.graphics.Color.TRANSPARENT);
+    }
+
+    private static void restoreToolbarBackground(Activity activity, View toolbarContainer) {
+        int surface = resolveColorSurface(activity);
+        if (toolbarContainer instanceof com.google.android.material.card.MaterialCardView) {
+            ((com.google.android.material.card.MaterialCardView) toolbarContainer)
+                .setCardBackgroundColor(surface);
+        } else if (toolbarContainer != null) {
+            toolbarContainer.setBackgroundColor(surface);
+        }
+        View textInput = activity.findViewById(R.id.terminal_toolbar_text_input);
+        if (textInput != null) textInput.setBackgroundResource(R.drawable.m3_session_pill);
+    }
+
+    private static int resolveColorSurface(Activity activity) {
+        try {
+            android.util.TypedValue outValue = new android.util.TypedValue();
+            if (activity.getTheme().resolveAttribute(com.google.android.material.R.attr.colorSurface, outValue, true)) {
+                return outValue.data;
+            }
+        } catch (Throwable ignored) {}
+        return android.graphics.Color.TRANSPARENT;
     }
 
     private static void restoreContainerBackground(Activity activity, View view) {

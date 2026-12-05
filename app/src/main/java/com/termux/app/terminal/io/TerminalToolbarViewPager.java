@@ -11,6 +11,7 @@ import androidx.viewpager.widget.ViewPager;
 
 import com.termux.R;
 import com.termux.app.TermuxActivity;
+import com.termux.app.theme.TerminalWallpaperHelper;
 import com.termux.shared.termux.extrakeys.ExtraKeysView;
 import com.termux.terminal.TerminalSession;
 
@@ -58,6 +59,9 @@ public class TerminalToolbarViewPager {
             } else {
                 layout = inflater.inflate(R.layout.view_terminal_toolbar_text_input, collection, false);
                 final EditText editText = layout.findViewById(R.id.terminal_toolbar_text_input);
+                if (TerminalWallpaperHelper.hasWallpaper(mActivity)) {
+                    editText.setBackgroundColor(android.graphics.Color.TRANSPARENT);
+                }
 
                 if (mSavedTextInput != null) {
                     editText.setText(mSavedTextInput);

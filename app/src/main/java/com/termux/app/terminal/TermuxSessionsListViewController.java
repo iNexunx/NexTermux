@@ -66,11 +66,16 @@ public class TermuxSessionsListViewController extends ArrayAdapter<TermuxSession
 
         String name = sessionAtRow.mSessionName;
         String sessionNamePart = (name == null) ? "" : name.trim();
+        String title = sessionAtRow.getTitle();
+        String sessionTitlePart = (title == null) ? "" : title.trim();
         boolean hasRealName = !TextUtils.isEmpty(sessionNamePart) && !"~".equals(sessionNamePart);
+        boolean hasRealTitle = !TextUtils.isEmpty(sessionTitlePart) && !"~".equals(sessionTitlePart);
 
         String fullSessionTitle;
         if (hasRealName) {
             fullSessionTitle = sessionNamePart;
+        } else if (hasRealTitle) {
+            fullSessionTitle = sessionTitlePart;
         } else {
             fullSessionTitle = mActivity.getString(R.string.action_new_session);
         }
