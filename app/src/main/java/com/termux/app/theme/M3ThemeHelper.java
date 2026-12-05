@@ -167,16 +167,27 @@ public final class M3ThemeHelper {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
             android.os.LocaleList locales = system.getLocales();
             if (locales != null && !locales.isEmpty()) return locales;
+            java.util.Locale locale = system.locale != null ? system.locale : java.util.Locale.getDefault();
+            return new android.os.LocaleList(locale);
         }
-        java.util.Locale locale = system.locale != null ? system.locale : java.util.Locale.getDefault();
-        return Build.VERSION.SDK_INT >= Build.VERSION_CODES.N ? new android.os.LocaleList(locale) : null;
+        return null;
+    }
+
+    private static java.util.Locale getSystemPrimaryLocale() {
+        Configuration system = Resources.getSystem().getConfiguration();
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+            android.os.LocaleList locales = system.getLocales();
+            if (locales != null && !locales.isEmpty()) return locales.get(0);
+        }
+        if (system.locale != null) return system.locale;
+        return java.util.Locale.getDefault();
     }
 
     private static java.util.Locale getPrimaryLocale(android.os.LocaleList localeList) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N && localeList != null && !localeList.isEmpty()) {
             return localeList.get(0);
         }
-        return java.util.Locale.getDefault();
+        return getSystemPrimaryLocale();
     }
 
     private static java.util.Locale resolveLocale(Context context) {
@@ -194,12 +205,12 @@ public final class M3ThemeHelper {
         boolean system = lang == null || lang.isEmpty() || "system".equals(lang);
 
         if (system) {
-            // "system" = no manual override: clear manual pref state by keeping "system"
-            // and apply the real system locale list immediately.
+            // "system" = no manual override. Always follow the real system locale (never the
+            // process Locale default, which may have been contaminated by a previous manual choice).
             android.os.LocaleList systemLocales = getSystemLocaleList();
-            java.util.Locale primary = getPrimaryLocale(systemLocales);
+            java.util.Locale primary = getSystemPrimaryLocale();
             java.util.Locale.setDefault(primary);
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N && systemLocales != null) {
                 android.os.LocaleList.setDefault(systemLocales);
             }
             updateResourcesLocale(context, primary, systemLocales);
@@ -208,6 +219,7 @@ public final class M3ThemeHelper {
             return;
         }
 
+        // Manual language: apply exactly the selected locale (no system fallback).
         java.util.Locale locale = java.util.Locale.forLanguageTag(lang);
         java.util.Locale.setDefault(locale);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
@@ -227,7 +239,8 @@ public final class M3ThemeHelper {
         if (context == null || locale == null) return;
         try {
             android.content.res.Resources res = context.getResources();
-            android.content.res.Configuration config = new android.content.res.Configuration(res.getConfiguration());
+            android.content.res.Configuration base = res.getConfiguration();
+            android.content.res.Configuration config = new android.content.res.Configuration(base);
             config.setLocale(locale);
             config.setLayoutDirection(locale);
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
@@ -235,6 +248,9 @@ public final class M3ThemeHelper {
                 android.os.LocaleList.setDefault(list);
                 config.setLocales(list);
             }
+            // updateConfiguration keeps existing Resources instances in sync (activities/services
+            // that already hold a Resources reference), while createConfigurationContext is used
+            // in attachBaseContext() for new contexts.
             res.updateConfiguration(config, res.getDisplayMetrics());
         } catch (Throwable ignored) {}
     }

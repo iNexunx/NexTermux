@@ -1315,6 +1315,7 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
         if (!forceRecreate && !changed && !systemMismatch) return;
         mAppliedM3Accent = accent; mAppliedM3Mode = mode; mAppliedM3Language = lang;
         if (forceRecreate || (!first && (changed || systemMismatch))) {
+            if (languageChanged) M3ThemeHelper.applyLanguage(this);
             M3ThemeHelper.applyMode(this);
             M3ThemeHelper.recreateForHomeReturn(this);
             return;
