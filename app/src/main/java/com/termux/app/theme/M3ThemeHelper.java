@@ -157,130 +157,30 @@ public final class M3ThemeHelper {
         return true;
     }
 
-    private static boolean isSystemLanguage(Context context) {
-        String lang = PreferenceManager.getDefaultSharedPreferences(context).getString(PREF_LANGUAGE, "system");
-        return lang == null || lang.isEmpty() || "system".equals(lang);
-    }
-
-    private static android.os.LocaleList getSystemLocaleList() {
-        Configuration system = Resources.getSystem().getConfiguration();
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-            android.os.LocaleList locales = system.getLocales();
-            if (locales != null && !locales.isEmpty()) return locales;
-            java.util.Locale locale = system.locale != null ? system.locale : java.util.Locale.getDefault();
-            return new android.os.LocaleList(locale);
-        }
-        return null;
-    }
-
-    private static java.util.Locale getSystemPrimaryLocale() {
-        Configuration system = Resources.getSystem().getConfiguration();
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-            android.os.LocaleList locales = system.getLocales();
-            if (locales != null && !locales.isEmpty()) return locales.get(0);
-        }
-        if (system.locale != null) return system.locale;
-        return java.util.Locale.getDefault();
-    }
-
-    private static java.util.Locale getPrimaryLocale(android.os.LocaleList localeList) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N && localeList != null && !localeList.isEmpty()) {
-            return localeList.get(0);
-        }
-        return getSystemPrimaryLocale();
-    }
-
     private static java.util.Locale resolveLocale(Context context) {
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
         String lang = prefs.getString(PREF_LANGUAGE, "system");
         if (lang != null && !lang.isEmpty() && !"system".equals(lang)) {
             try { return java.util.Locale.forLanguageTag(lang); } catch (Throwable ignored) {}
         }
-        return getPrimaryLocale(getSystemLocaleList());
+        Configuration system = Resources.getSystem().getConfiguration();
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+            android.os.LocaleList locales = system.getLocales();
+            if (locales != null && locales.size() > 0) return locales.get(0);
+        }
+        return system.locale != null ? system.locale : java.util.Locale.getDefault();
     }
 
     public static void applyLanguage(Context context) {
-        SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
-        String lang = prefs.getString(PREF_LANGUAGE, "system");
-        boolean system = lang == null || lang.isEmpty() || "system".equals(lang);
-
-        if (system) {
-            // "system" = no manual override. Always follow the real system locale (never the
-            // process Locale default, which may have been contaminated by a previous manual choice).
-            android.os.LocaleList systemLocales = getSystemLocaleList();
-            java.util.Locale primary = getSystemPrimaryLocale();
-            java.util.Locale.setDefault(primary);
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N && systemLocales != null) {
-                android.os.LocaleList.setDefault(systemLocales);
-            }
-            updateResourcesLocale(context, primary, systemLocales);
-            Context app = context == null ? null : context.getApplicationContext();
-            if (app != null && app != context) updateResourcesLocale(app, primary, systemLocales);
-            return;
-        }
-
-        // Manual language: apply exactly the selected locale (no system fallback).
-        java.util.Locale locale = java.util.Locale.forLanguageTag(lang);
-        java.util.Locale.setDefault(locale);
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-            android.os.LocaleList localeList = new android.os.LocaleList(locale);
-            android.os.LocaleList.setDefault(localeList);
-            updateResourcesLocale(context, locale, localeList);
-            Context app = context == null ? null : context.getApplicationContext();
-            if (app != null && app != context) updateResourcesLocale(app, locale, localeList);
-        } else {
-            updateResourcesLocale(context, locale, null);
-            Context app = context == null ? null : context.getApplicationContext();
-            if (app != null && app != context) updateResourcesLocale(app, locale, null);
-        }
-    }
-
-    private static void updateResourcesLocale(Context context, java.util.Locale locale, android.os.LocaleList localeList) {
-        if (context == null || locale == null) return;
-        try {
-            android.content.res.Resources res = context.getResources();
-            android.content.res.Configuration base = res.getConfiguration();
-            android.content.res.Configuration config = new android.content.res.Configuration(base);
-            config.setLocale(locale);
-            config.setLayoutDirection(locale);
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-                android.os.LocaleList list = localeList != null ? localeList : new android.os.LocaleList(locale);
-                android.os.LocaleList.setDefault(list);
-                config.setLocales(list);
-            }
-            // updateConfiguration keeps existing Resources instances in sync (activities/services
-            // that already hold a Resources reference), while createConfigurationContext is used
-            // in attachBaseContext() for new contexts.
-            res.updateConfiguration(config, res.getDisplayMetrics());
-        } catch (Throwable ignored) {}
+        java.util.Locale.setDefault(resolveLocale(context));
     }
 
     public static Context wrapContext(Context context) {
-        if (isSystemLanguage(context)) {
-            // "system" means no manual override: clear manual override and follow system locale.
-            android.os.LocaleList systemLocales = getSystemLocaleList();
-            java.util.Locale primary = getPrimaryLocale(systemLocales);
-            java.util.Locale.setDefault(primary);
-            Configuration config = new Configuration(context.getResources().getConfiguration());
-            config.setLocale(primary);
-            config.setLayoutDirection(primary);
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N && systemLocales != null) {
-                config.setLocales(systemLocales);
-                android.os.LocaleList.setDefault(systemLocales);
-            }
-            return context.createConfigurationContext(config);
-        }
-
         java.util.Locale locale = resolveLocale(context);
         java.util.Locale.setDefault(locale);
         Configuration config = new Configuration(context.getResources().getConfiguration());
         config.setLocale(locale);
         config.setLayoutDirection(locale);
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-            android.os.LocaleList localeList = new android.os.LocaleList(locale);
-            android.os.LocaleList.setDefault(localeList);
-            config.setLocales(localeList);
-        }
         return context.createConfigurationContext(config);
     }
 
